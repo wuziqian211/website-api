@@ -4,7 +4,7 @@
 
 本项目可辅助访问[晨叶梦春](https://www.yumeharu.top/)的网站的用户重定向到正确的网址。
 
-当用户试图以 “yumeharu.top” 下的未分配到其他项目的子域名，或者以 “w211.top”、“wuziqian211.top” 或它们的子域名访问网站时，会调用本分支中的 “api/redirect.ts” API，这个 API 会提示用户可能输入错了网址，或者重定向到对应于 “yumeharu.top” 的网址。
+当用户试图以 “yumeharu.top” 下的未分配到其他项目的子域名，或者以 “w211.top”、“wuziqian211.top”、“miorika.top” 或它们的子域名访问网站时，会调用本分支中的 “api/redirect.ts” API，这个 API 会提示用户可能输入错了网址，或者重定向到对应于 “yumeharu.top” 的网址。
 
 | 文件或文件夹 | 说明 |
 | ------------ | ---- |

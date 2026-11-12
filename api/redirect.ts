@@ -50,6 +50,9 @@ export default {
     } else if (/^(?:.+\.)?wuziqian211\.top$/.test(host)) {
       const url = `https://${host.replace(/^(?<subdomain>.+\.)?wuziqian211\.top$/, '$1yumeharu.top')}${pathname}`;
       return Response.json({ code: 308, message: 'redirect', data: { url } }, { status: 308, headers: { 'Cache-Control': 's-maxage=86400, stale-while-revalidate', 'Content-Type': 'application/json; charset=utf-8', Location: url, Refresh: `0; url=${url}` } });
+    } else if (/^(?:.+\.)?miorika\.top$/.test(host)) {
+      const url = `https://${host.replace(/^(?<subdomain>.+\.)?miorika\.top$/, '$1yumeharu.top')}${pathname}`;
+      return Response.json({ code: 308, message: 'redirect', data: { url } }, { status: 308, headers: { 'Cache-Control': 's-maxage=86400, stale-while-revalidate', 'Content-Type': 'application/json; charset=utf-8', Location: url, Refresh: `0; url=${url}` } });
     } else {
       const url = 'https://www.yumeharu.top/';
       return Response.json({ code: 307, message: 'redirect', data: { url } }, { status: 307, headers: { 'Cache-Control': 's-maxage=86400, stale-while-revalidate', 'Content-Type': 'application/json; charset=utf-8', Location: url } });
