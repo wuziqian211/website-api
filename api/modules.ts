@@ -1,4 +1,4 @@
-import type { numericString, millisecondLevelTimestamp, InternalAPIResponse, FriendInfo, SeeUploadResponse } from '../assets/types.d.ts';
+import type { numericString, InternalAPIResponse, SeeUploadResponse } from '../assets/types.d.ts';
 import type { BodyInit } from 'undici-types';
 
 interface HashInfo {
@@ -30,15 +30,9 @@ export default {
         }
       } else {
         switch (params.get('id')) {
-          case 'friends': { // 关系好的朋友们（不一定互关）
-            const redis = Redis.fromEnv(),
-                  data = <{ list: FriendInfo[]; mtime: millisecondLevelTimestamp }> await redis.get('friendsInfo');
-            const info = utils.shuffleArray(data.list), { mtime } = data,
-                  normalFriends = info.filter(u => !u.is_deleted),
-                  deletedFriends = info.filter(u => u.is_deleted);
-
-            responseHeaders.set('Cache-Control', 's-maxage=3600, stale-while-revalidate=82800');
-            sendJSON(200, { code: 0, message: 'OK', data: { n: normalFriends?.map(u => ({ a: utils.toHTTPS(`${u.face}@300w_300h_80q_1c.webp`), i: u.official.type === 0 ? 0 : u.official.type === 1 ? 1 : u.vip.status ? 2 : undefined, n: u.face_nft || undefined, o: [0, 1].includes(u.official.type) ? u.official.title : undefined, c: u.vip.status ? '#fb7299' : undefined, t: u.name, d: u.sign.replace(/\d{5}.*/s, '…').replace(/(?<=[^\n]*\n[^\n]*)\n.*/s, '…'), l: `https://space.bilibili.com/${u.mid}` })), d: deletedFriends?.map(u => ({ a: utils.toHTTPS(`${u.face}@300w_300h_80q_1c.webp`), i: u.official.type === 0 ? 0 : u.official.type === 1 ? 1 : u.vip.status ? 2 : undefined, n: u.face_nft || undefined, o: [0, 1].includes(u.official.type) ? u.official.title : undefined, c: u.vip.status ? '#fb7299' : undefined, t: u.name, d: u.sign.replace(/\d{5}.*/s, '…').replace(/(?<=[^\n]*\n[^\n]*)\n.*/s, '…'), l: `https://space.bilibili.com/${u.mid}` })), m: mtime }, extInfo: { dataLength: info.length, dataSource: 'redis', dataModifiedTime: mtime } });
+          case 'friends': { // 朋友们（已弃用，数据由网站构建时抓取）
+            responseHeaders.set('Cache-Control', 's-maxage=86400, stale-while-revalidate');
+            sendJSON(200, { code: 0, message: 'OK', data: { n: [], d: [], m: 0 }, extInfo: { dataLength: 0, dataSource: '', dataModifiedTime: 0 } });
             break;
           }
           case 'blocked': { // 可能被屏蔽的域名

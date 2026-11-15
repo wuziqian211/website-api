@@ -447,7 +447,7 @@
 | assets/apple-touch-icon.png | 网站图标 |
 | assets/big-vip.svg, assets/business.svg, assets/nft.gif, assets/nft-label.gif, assets/nft-label-oversea.gif, assets/personal.svg, assets/profession.png, assets/small-vip.svg | 哔哩哔哩大会员、机构认证、数字藏品头像（无白色边框）、数字藏品头像、海外版数字藏品头像、UP 主认证、职业资质认证与愚人节限定的 “小会员” 图标 |
 | assets/big-vip_dark.svg, assets/business_dark.svg, assets/personal_dark.svg, assets/small-vip_dark.svg | 深色模式下的哔哩哔哩大会员、机构认证、UP 主认证与愚人节限定的 “小会员” 图标 |
-| assets/constants.ts | 常量定义文件，如视频的分区、状态，朋友列表 |
+| assets/constants.ts | 常量定义文件，如用户的权限，视频的分区、状态，番剧的类型 |
 | assets/error.mp4 | 获取视频数据时，如果视频不可用，就回复本文件数据 |
 | assets/female.png, assets/male.png | 表示性别的图片 |
 | assets/iconfont.woff2 | 图标字体文件 |

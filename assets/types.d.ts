@@ -1147,19 +1147,7 @@ export interface BangumiPlayUrlData {
 }
 
 // 5. 其他
-// a. 朋友信息
-export interface FriendInfo {
-  mid: largeNumber;
-  name: string;
-  face: url;
-  face_nft: booleanNumber;
-  sign: string;
-  official: { desc: string; role: officialRole; title: string; type: officialType };
-  vip: { type: VIPType; status: booleanNumber };
-  is_deleted: booleanNumber;
-}
-
-// b. 图床接口的回应（https://s.ee/api/v1/file/upload）
+// a. 图床接口的回应（https://s.ee/api/v1/file/upload）
 export interface SeeUploadResponse {
   /** Response status code (200 indicates success) */
   code: number;
@@ -1216,7 +1204,7 @@ export interface SeeUploadResponse {
   success: boolean;
 }
 
-// c. 导航栏数据（https://api.bilibili.com/x/web-interface/nav）
+// b. 导航栏数据（https://api.bilibili.com/x/web-interface/nav）
 export interface NavData { // 此处仅定义部分必要字段
   isLogin: true;
   mid: largeNumber;
