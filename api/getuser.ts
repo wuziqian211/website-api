@@ -252,7 +252,7 @@ ${data.fans_badge ? ' 粉丝勋章' : ''}</span>${data.silence || data.control
               sendHTML(200, { title: '获取哔哩哔哩用户信息', newStyle: true, content: `
                 本 API 可以获取指定 B 站用户的信息。<br />
                 基本用法：https://${req.headers.get('host')}<wbr />/api<wbr />/getuser?mid=<span class="notice">您想获取信息的用户的 UID</span><br />
-                更多用法见<a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/${systemEnv.VERCEL_GIT_REPO_OWNER}/${systemEnv.VERCEL_GIT_REPO_SLUG}/blob/${systemEnv.VERCEL_GIT_COMMIT_REF}/README.md#%E8%8E%B7%E5%8F%96%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9%E7%94%A8%E6%88%B7%E4%BF%A1%E6%81%AF">本站的使用说明</a>。` });
+                更多用法见<a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/${systemEnv.VERCEL_GIT_REPO_OWNER}/${systemEnv.VERCEL_GIT_REPO_SLUG}/blob/${systemEnv.VERCEL_GIT_COMMIT_REF}/README.md#-%E8%8E%B7%E5%8F%96%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9%E7%94%A8%E6%88%B7%E4%BF%A1%E6%81%AF">本站的使用说明</a>。` });
             } else { // 设置了 UID 参数但无效
               sendHTML(400, { title: 'UID 无效', newStyle: true, content: `
                 您输入的 UID 无效！<br />

@@ -562,7 +562,7 @@ export default {
                     ${result.record ? `<strong><span class="icon-font icon-dynamic"></span> 备案号：</strong>${utils.encodeHTML(result.record)}<br />` : ''}
                     ${result.actors || result.staff ? `
                     <details>
-                      <summary><span class="icon-following icon-grid"></span> 查看制作人员信息</summary>
+                      <summary>查看制作人员信息</summary>
                       <div class="details">
                         ${result.actors ? `<strong>角色配音：</strong><br />${utils.encodeHTML(result.actors)}<br />` : ''}
                         ${result.staff ? `<strong>制作人员：</strong><br />${utils.encodeHTML(result.staff)}` : ''}
@@ -636,7 +636,7 @@ export default {
                         <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}"></a>
                       </div>`).join('')}
                     </div>`).join('') : ''}
-                    <strong>简介：</strong><br />
+                    <strong><span class="icon-font icon-docs"></span> 简介：</strong><br />
                     ${utils.markText(result.evaluate)}`;
                   sendHTML(200, { title: `${result.title} 的信息`, imageBackground: result.bkg_cover || result.cover, content, vid: requestVid });
                   break;
@@ -806,7 +806,7 @@ export default {
                 sendHTML(200, { title: '获取哔哩哔哩视频 / 剧集 / 番剧信息及数据', newStyle: true, content: `
                   本 API 可以获取指定 B 站视频、剧集、番剧的信息及数据。<br />
                   基本用法：https://${req.headers.get('host')}<wbr />/api<wbr />/getvideo?vid=<span class="notice">您想获取信息的视频、剧集、番剧的编号</span><br />
-                  更多用法见<a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/${systemEnv.VERCEL_GIT_REPO_OWNER}/${systemEnv.VERCEL_GIT_REPO_SLUG}/blob/${systemEnv.VERCEL_GIT_COMMIT_REF}/README.md#%E8%8E%B7%E5%8F%96%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9%E8%A7%86%E9%A2%91--%E5%89%A7%E9%9B%86--%E7%95%AA%E5%89%A7%E4%BF%A1%E6%81%AF%E5%8F%8A%E6%95%B0%E6%8D%AE">本站的使用说明</a>。` });
+                  更多用法见<a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/${systemEnv.VERCEL_GIT_REPO_OWNER}/${systemEnv.VERCEL_GIT_REPO_SLUG}/blob/${systemEnv.VERCEL_GIT_COMMIT_REF}/README.md#-%E8%8E%B7%E5%8F%96%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9%E8%A7%86%E9%A2%91--%E5%89%A7%E9%9B%86--%E7%95%AA%E5%89%A7%E4%BF%A1%E6%81%AF%E5%8F%8A%E6%95%B0%E6%8D%AE">本站的使用说明</a>。` });
               } else { // 设置了 “vid” 参数但无效
                 sendHTML(400, { title: '编号无效', newStyle: true, content: `
                   您输入的编号无效！<br />
