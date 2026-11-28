@@ -40,6 +40,9 @@
   &.icon-dynamic::after {
     content: '\e003';
   }
+  &.icon-bangumi::after {
+    content: '\e005';
+  }
   &.icon-male::after {
     color: #00aeec;
     content: '\e007';

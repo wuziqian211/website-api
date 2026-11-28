@@ -35,6 +35,7 @@ interface Zone {
   expired?: true;
   sub?: Zone[];
 }
+
 interface ZoneV2 {
   tid: number;
   name: string;
@@ -43,6 +44,7 @@ interface ZoneV2 {
   sub?: ZoneV2[];
 }
 
+/* eslint-disable @stylistic/list-style */
 export const zones: Zone[] = [ // “expired: true” 属性表示该分区已下线
   {
     tid: 217, name: '动物圈', url: 'v/animal', icon: 'animal', sub: [
@@ -598,6 +600,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
 ];
+/* eslint-enable @stylistic/list-style */
 
 // 4. 视频状态
 export const states = new Map([
