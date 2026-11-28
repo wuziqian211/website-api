@@ -1,4 +1,4 @@
-import * as utils from '../assets/utils.js';
+import * as utils from '../utils/utils.js';
 
 export default {
   fetch(req: Request): Response {

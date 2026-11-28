@@ -7,7 +7,7 @@ export const config = {
 };
 
 import { next } from '@vercel/functions';
-import * as utils from './assets/utils.js';
+import * as utils from './utils/utils.js';
 
 export default (req: Request): Response => {
   const session = utils.initialize(req, { acceptedResponseTypes: [1] }), { pathname } = new URL(req.url);

@@ -1,5 +1,5 @@
 {
-  "include": ["api/**/*.ts", "assets/**/*.ts", "scripts/**/*.ts", "middleware.ts"],
+  "include": ["api/**/*.ts", "assets/**/*.ts", "scripts/**/*.ts", "utils/**/*.ts", "middleware.ts"],
   "compilerOptions": {
     // Type checking
     "allowUnreachableCode": false,

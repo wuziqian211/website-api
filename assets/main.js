@@ -125,10 +125,10 @@ const bindImageElement = img => {
   img.addEventListener('error', () => {
     for (const c of img.className.split(' ')) {
       if (c === 'face') {
-        img.src = '/assets/noface.jpg';
+        img.src = '/assets/fallbacks/noface.jpg';
         break;
       } else if (c === 'cover') {
-        img.src = '/assets/nocover.png';
+        img.src = '/assets/fallbacks/nocover.png';
         break;
       }
     }

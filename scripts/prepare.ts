@@ -1,4 +1,4 @@
-import type { APIResponse, NavData } from '../assets/types.d.ts';
+import type { APIResponse, NavData } from '../utils/types.d.ts';
 
 import { getEnv } from '@vercel/functions';
 import { Redis } from '@upstash/redis';

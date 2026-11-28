@@ -31,6 +31,7 @@ interface Zone {
   name: string;
   desc?: string;
   url: url;
+  icon?: string;
   expired?: true;
   sub?: Zone[];
 }
@@ -38,12 +39,13 @@ interface ZoneV2 {
   tid: number;
   name: string;
   route: string;
+  icon?: string;
   sub?: ZoneV2[];
 }
 
 export const zones: Zone[] = [ // “expired: true” 属性表示该分区已下线
   {
-    tid: 217, name: '动物圈', url: 'v/animal', sub: [
+    tid: 217, name: '动物圈', url: 'v/animal', icon: 'animal', sub: [
       { tid: 218, name: '喵星人', desc: '喵喵喵喵喵', url: 'v/animal/cat' },
       { tid: 219, name: '汪星人', desc: '汪汪汪汪汪', url: 'v/animal/dog' },
       { tid: 222, name: '小宠异宠', desc: '奇妙宠物大赏', url: 'v/animal/reptiles' },
@@ -53,7 +55,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 13, name: '番剧', url: 'anime/', sub: [
+    tid: 13, name: '番剧', url: 'anime/', icon: 'anime', sub: [
       { tid: 33, name: '连载动画', desc: '连载中TV/WEB动画，新剧场版/OVA/SP/未放送/小剧场', url: 'v/anime/serial/' },
       { tid: 32, name: '完结动画', desc: '已完结TV/WEB动画及其独立系列，旧剧场版/OVA/SP/未放送', url: 'v/anime/finish' },
       { tid: 51, name: '资讯', desc: '以动画/轻小说/漫画/杂志为主的资讯内容，PV/CM/特报/冒头/映像/预告', url: 'v/anime/information/' },
@@ -61,7 +63,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 223, name: '汽车', url: 'v/car', sub: [
+    tid: 223, name: '汽车', url: 'v/car', icon: 'car', sub: [
       { tid: 258, name: '汽车知识科普', desc: '关于汽车技术与文化的硬核科普，以及生活中学车、用车、养车的相关知识', url: 'v/car/knowledge' }, // B 站官方提供的信息中无此分区信息
       { tid: 227, name: '购车攻略', desc: '丰富详实的购车建议和新车体验', url: 'v/car/strategy' },
       { tid: 247, name: '新能源车', desc: '电动汽车、混合动力汽车等新能源车型相关内容，包括新车资讯、试驾体验、专业评测等', url: 'v/car/newenergyvehicle' }, // B 站官方提供的信息中此分区 tid 为 246
@@ -76,7 +78,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 181, name: '影视', url: 'v/cinephile', sub: [
+    tid: 181, name: '影视', url: 'v/cinephile', icon: 'cinephile', sub: [
       { tid: 182, name: '影视杂谈', desc: '影视评论、解说、吐槽、科普等', url: 'v/cinephile/cinecism' },
       { tid: 183, name: '影视剪辑', desc: '对影视素材进行剪辑再创作的视频', url: 'v/cinephile/montage' },
       { tid: 85, name: '小剧场', desc: '有场景、有剧情的演绎类内容', url: 'v/cinephile/shortplay' },
@@ -85,7 +87,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 129, name: '舞蹈', url: 'v/dance/', sub: [
+    tid: 129, name: '舞蹈', url: 'v/dance/', icon: 'dance', sub: [
       { tid: 20, name: '宅舞', desc: '与ACG相关的翻跳、原创舞蹈', url: 'v/dance/otaku/' },
       { tid: 198, name: '街舞', desc: '收录街舞相关内容，包括赛事现场、舞室作品、个人翻跳、FREESTYLE等', url: 'v/dance/hiphop/' },
       { tid: 199, name: '明星舞蹈', desc: '国内外明星发布的官方舞蹈及其翻跳内容', url: 'v/dance/star/' },
@@ -96,7 +98,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 177, name: '纪录片', url: 'documentary/', sub: [ // B 站官方提供的信息中无子分区信息
+    tid: 177, name: '纪录片', url: 'documentary/', icon: 'documentary', sub: [ // B 站官方提供的信息中无子分区信息
       { tid: 37, name: '人文·历史', desc: '除宣传片、影视剪辑外的，人文艺术历史纪录剧集或电影、预告、花絮、二创、5分钟以上纪录短片', url: 'v/documentary/history' },
       { tid: 178, name: '科学·探索·自然', desc: '除演讲、网课、教程外的，科学探索自然纪录剧集或电影、预告、花絮、二创、5分钟以上纪录短片', url: 'v/documentary/science' },
       { tid: 179, name: '军事', desc: '除时政军事新闻外的，军事纪录剧集或电影、预告、花絮、二创、5分钟以上纪录短片', url: 'v/documentary/military' },
@@ -104,7 +106,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 1, name: '动画', url: 'v/douga/', sub: [
+    tid: 1, name: '动画', url: 'v/douga/', icon: 'douga', sub: [
       { tid: 24, name: 'MAD·AMV', desc: '具有一定制作程度的动画或静画的二次创作视频', url: 'v/douga/mad/' },
       { tid: 25, name: 'MMD·3D', desc: '使用MMD（MikuMikuDance）和其他3D建模类软件制作的视频', url: 'v/douga/mmd/' },
       { tid: 47, name: '短片·手书', desc: '追求个人特色和创意表达的动画短片及手书（绘）', url: 'v/douga/handdrawn/' },
@@ -116,7 +118,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 5, name: '娱乐', url: 'v/ent/', sub: [
+    tid: 5, name: '娱乐', url: 'v/ent/', icon: 'ent', sub: [
       { tid: 71, name: '综艺', desc: '所有综艺相关，全部一手掌握！', url: 'v/ent/variety' },
       { tid: 241, name: '娱乐杂谈', desc: '娱乐人物解读、娱乐热点点评、娱乐行业分析', url: 'v/ent/talker' },
       { tid: 242, name: '粉丝创作', desc: '粉丝向创作视频', url: 'v/ent/fans' },
@@ -125,7 +127,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 155, name: '时尚', url: 'v/fashion', sub: [
+    tid: 155, name: '时尚', url: 'v/fashion', icon: 'fashion', sub: [
       { tid: 157, name: '美妆护肤', desc: '彩妆护肤、美甲美发、仿妆、医美相关内容分享或产品测评', url: 'v/fashion/makeup' },
       { tid: 252, name: '仿妆cos', desc: '对二次元、三次元人物角色进行模仿、还原、展示、演绎的内容', url: 'v/fashion/cos' },
       { tid: 158, name: '穿搭', desc: '穿搭风格、穿搭技巧的展示分享，涵盖衣服、鞋靴、箱包配件、配饰（帽子、钟表、珠宝首饰）等', url: 'v/fashion/clothing' },
@@ -134,7 +136,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 211, name: '美食', url: 'v/food', sub: [
+    tid: 211, name: '美食', url: 'v/food', icon: 'food', sub: [
       { tid: 76, name: '美食制作', desc: '学做人间美味，展示精湛厨艺', url: 'v/food/make' },
       { tid: 212, name: '美食侦探', desc: '寻找美味餐厅，发现街头美食', url: 'v/food/detective' },
       { tid: 213, name: '美食测评', desc: '吃货世界，品尝世间美味', url: 'v/food/measurement' },
@@ -143,7 +145,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 4, name: '游戏', url: 'v/game/', sub: [
+    tid: 4, name: '游戏', url: 'v/game/', icon: 'game', sub: [
       { tid: 17, name: '单机游戏', desc: '以所有平台（PC、主机、移动端）的单机或联机游戏为主的视频内容，包括游戏预告、CG、实况解说及相关的评测、杂谈与视频剪辑等', url: 'v/game/stand_alone' },
       { tid: 171, name: '电子竞技', desc: '具有高对抗性的电子竞技游戏项目，其相关的赛事、实况、攻略、解说、短剧等视频。', url: 'v/game/esports' },
       { tid: 172, name: '手机游戏', desc: '以手机及平板设备为主要平台的游戏，其相关的实况、攻略、解说、短剧、演示等视频。', url: 'v/game/mobile' },
@@ -155,7 +157,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 167, name: '国创', url: 'guochuang/', sub: [
+    tid: 167, name: '国创', url: 'guochuang/', icon: 'guochuang', sub: [
       { tid: 153, name: '国产动画', desc: '国产连载动画，国产完结动画', url: 'v/guochuang/chinese/' },
       { tid: 168, name: '国产原创相关', desc: '以国产动画、漫画、小说为素材的二次创作', url: 'v/guochuang/original/' },
       { tid: 169, name: '布袋戏', desc: '布袋戏以及相关剪辑节目', url: 'v/guochuang/puppetry/' },
@@ -164,7 +166,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 202, name: '资讯', url: 'v/information/', sub: [
+    tid: 202, name: '资讯', url: 'v/information/', icon: 'information', sub: [
       { tid: 203, name: '热点', desc: '全民关注的时政热门资讯', url: 'v/information/hotspot' },
       { tid: 204, name: '环球', desc: '全球范围内发生的具有重大影响力的事件动态', url: 'v/information/global' },
       { tid: 205, name: '社会', desc: '日常生活的社会事件、社会问题、社会风貌的报道', url: 'v/information/social' },
@@ -172,12 +174,12 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 165, name: '广告', url: 'v/ad', expired: true, sub: [
+    tid: 165, name: '广告', url: 'v/ad', icon: 'ad', expired: true, sub: [
       { tid: 166, name: '广告', url: 'v/ad/ad', expired: true },
     ],
   },
   {
-    tid: 119, name: '鬼畜', url: 'v/kichiku/', sub: [
+    tid: 119, name: '鬼畜', url: 'v/kichiku/', icon: 'kichiku', sub: [
       { tid: 22, name: '鬼畜调教', desc: '使用素材在音频、画面上做一定处理，达到与BGM一定的同步感', url: 'v/kichiku/guide' },
       { tid: 26, name: '音MAD', desc: '使用素材音频进行一定的二次创作来达到还原原曲的非商业性质稿件', url: 'v/kichiku/mad' },
       { tid: 126, name: '人力VOCALOID', desc: '将人物或者角色的无伴奏素材进行人工调音，使其就像VOCALOID一样歌唱的技术', url: 'v/kichiku/manual_vocaloid' },
@@ -186,7 +188,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 36, name: '知识', url: 'v/knowledge/', sub: [
+    tid: 36, name: '知识', url: 'v/knowledge/', icon: 'knowledge', sub: [
       { tid: 201, name: '科学科普', desc: '回答你的十万个为什么', url: 'v/knowledge/science' },
       { tid: 124, name: '社科·法律·心理', desc: '基于社会科学、法学、心理学展开或个人观点输出的知识视频', url: 'v/knowledge/social_science' },
       { tid: 228, name: '人文历史', desc: '看看古今人物，聊聊历史过往，品品文学典籍', url: 'v/knowledge/humanity_history' },
@@ -201,7 +203,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 160, name: '生活', url: 'v/life', sub: [
+    tid: 160, name: '生活', url: 'v/life', icon: 'life', sub: [
       { tid: 138, name: '搞笑', desc: '各种沙雕有趣的搞笑剪辑，挑战，表演，配音等视频', url: 'v/life/funny' },
       { tid: 254, name: '亲子', desc: '分享亲子、萌娃、母婴、育儿相关的视频', url: 'v/life/parenting' },
       { tid: 250, name: '出行', desc: '为达到观光游览、休闲娱乐为目的的远途旅行、中近途户外生活、本地探店', url: 'v/life/travel' },
@@ -215,7 +217,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 23, name: '电影', url: 'movie/', sub: [ // B 站官方提供的信息中无子分区信息
+    tid: 23, name: '电影', url: 'movie/', icon: 'movie', sub: [ // B 站官方提供的信息中无子分区信息
       { tid: 147, name: '华语电影', url: 'v/movie/chinese' },
       { tid: 145, name: '欧美电影', url: 'v/movie/west' },
       { tid: 146, name: '日本电影', url: 'v/movie/japan' },
@@ -223,7 +225,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 3, name: '音乐', url: 'v/music', sub: [
+    tid: 3, name: '音乐', url: 'v/music', icon: 'music', sub: [
       { tid: 28, name: '原创音乐', desc: '原创歌曲及纯音乐，包括改编、重编曲及remix', url: 'v/music/original' },
       { tid: 31, name: '翻唱', desc: '对曲目的人声再演绎视频', url: 'v/music/cover' },
       { tid: 59, name: '演奏', desc: '乐器和非传统乐器器材的演奏作品', url: 'v/music/perform' },
@@ -237,7 +239,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 234, name: '运动', url: 'v/sports', sub: [
+    tid: 234, name: '运动', url: 'v/sports', icon: 'sports', sub: [
       { tid: 235, name: '篮球', desc: '与篮球相关的视频，包括但不限于篮球赛事、教学、评述、剪辑、剧情等相关内容', url: 'v/sports/basketball' },
       { tid: 249, name: '足球', desc: '与足球相关的视频，包括但不限于足球赛事、教学、评述、剪辑、剧情等相关内容', url: 'v/sports/football' },
       { tid: 164, name: '健身', desc: '与健身相关的视频，包括但不限于瑜伽、CrossFit、健美、力量举、普拉提、街健等相关内容', url: 'v/sports/aerobics' },
@@ -247,7 +249,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 188, name: '科技', url: 'v/tech/', sub: [
+    tid: 188, name: '科技', url: 'v/tech/', icon: 'tech', sub: [
       { tid: 95, name: '数码', desc: '科技数码产品大全，一起来做发烧友', url: 'v/tech/digital' },
       { tid: 230, name: '软件应用', desc: '超全软件应用指南', url: 'v/tech/application' },
       { tid: 231, name: '计算机技术', desc: '研究分析、教学演示、经验分享......有关计算机技术的都在这里', url: 'v/tech/computer_tech' },
@@ -259,7 +261,7 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
     ],
   },
   {
-    tid: 11, name: '电视剧', url: 'tv/', sub: [ // B 站官方提供的信息中无子分区信息
+    tid: 11, name: '电视剧', url: 'tv/', icon: 'teleplay', sub: [ // B 站官方提供的信息中无子分区信息
       { tid: 185, name: '国产剧', url: 'v/tv/mainland' },
       { tid: 187, name: '海外剧', url: 'v/tv/overseas' },
     ],
@@ -267,14 +269,14 @@ export const zones: Zone[] = [ // “expired: true” 属性表示该分区已�
 ];
 export const zonesV2: ZoneV2[] = [
   {
-    tid: 1011, name: '人工智能', route: 'ai', sub: [
+    tid: 1011, name: '人工智能', route: 'ai', icon: 'ai', sub: [
       { tid: 2096, name: 'AI学习', route: 'tutorial' },
       { tid: 2097, name: 'AI资讯', route: 'information' },
       { tid: 2098, name: 'AI杂谈', route: 'other' },
     ],
   },
   {
-    tid: 1024, name: '动物', route: 'animal', sub: [
+    tid: 1024, name: '动物', route: 'animal', icon: 'animal', sub: [
       { tid: 2167, name: '猫', route: 'cat' },
       { tid: 2168, name: '狗', route: 'dog' },
       { tid: 2169, name: '小宠异宠', route: 'reptiles' },
@@ -283,7 +285,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1013, name: '汽车', route: 'car', sub: [
+    tid: 1013, name: '汽车', route: 'car', icon: 'car', sub: [
       { tid: 2106, name: '汽车测评', route: 'commentary' },
       { tid: 2107, name: '汽车文化', route: 'culture' },
       { tid: 2108, name: '汽车生活', route: 'life' },
@@ -292,7 +294,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1001, name: '影视', route: 'cinephile', sub: [
+    tid: 1001, name: '影视', route: 'cinephile', icon: 'cinephile', sub: [
       { tid: 2001, name: '影视解读', route: 'commentary' },
       { tid: 2002, name: '影视剪辑', route: 'montage' },
       { tid: 2003, name: '影视资讯', route: 'information' },
@@ -304,7 +306,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1004, name: '舞蹈', route: 'dance', sub: [
+    tid: 1004, name: '舞蹈', route: 'dance', icon: 'dance', sub: [
       { tid: 2028, name: '宅舞', route: 'otaku' },
       { tid: 2029, name: '街舞', route: 'hiphop' },
       { tid: 2030, name: '颜值·网红舞', route: 'gestures' },
@@ -317,7 +319,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1005, name: '动画', route: 'douga', sub: [
+    tid: 1005, name: '动画', route: 'douga', icon: 'douga', sub: [
       { tid: 2037, name: '同人动画', route: 'fan_anime' },
       { tid: 2038, name: '模玩周边', route: 'garage_kit' },
       { tid: 2039, name: 'cosplay', route: 'cosplay' },
@@ -339,7 +341,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1027, name: '情感', route: 'emotion', sub: [
+    tid: 1027, name: '情感', route: 'emotion', icon: 'emotion', sub: [
       { tid: 2185, name: '家庭关系', route: 'family' },
       { tid: 2186, name: '恋爱关系', route: 'romantic' },
       { tid: 2187, name: '人际关系', route: 'interpersonal' },
@@ -347,7 +349,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1002, name: '娱乐', route: 'ent', sub: [
+    tid: 1002, name: '娱乐', route: 'ent', icon: 'entertainment', sub: [
       { tid: 2009, name: '娱乐评论', route: 'commentary' },
       { tid: 2010, name: '明星剪辑', route: 'montage' },
       { tid: 2011, name: '娱乐饭拍&现场', route: 'fans_video' },
@@ -358,7 +360,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1014, name: '时尚美妆', route: 'fashion', sub: [
+    tid: 1014, name: '时尚美妆', route: 'fashion', icon: 'fashion', sub: [
       { tid: 2111, name: '美妆', route: 'makeup' },
       { tid: 2112, name: '护肤', route: 'skincare' },
       { tid: 2113, name: '仿装cos', route: 'cos' },
@@ -371,7 +373,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1020, name: '美食', route: 'food', sub: [
+    tid: 1020, name: '美食', route: 'food', icon: 'food', sub: [
       { tid: 2149, name: '美食制作', route: 'make' },
       { tid: 2150, name: '美食探店', route: 'detective' },
       { tid: 2151, name: '美食测评', route: 'commentary' },
@@ -380,7 +382,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1008, name: '游戏', route: 'game', sub: [
+    tid: 1008, name: '游戏', route: 'game', icon: 'game', sub: [
       { tid: 2064, name: '单人RPG游戏', route: 'rpg' },
       { tid: 2065, name: 'MMORPG游戏', route: 'mmorpg' },
       { tid: 2066, name: '单机主机类游戏', route: 'stand_alone' },
@@ -400,7 +402,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1017, name: '健身', route: 'gym', sub: [
+    tid: 1017, name: '健身', route: 'gym', icon: 'gym', sub: [
       { tid: 2128, name: '健身科普', route: 'science' },
       { tid: 2129, name: '健身跟练教学', route: 'tutorial' },
       { tid: 2130, name: '健身记录', route: 'record' },
@@ -409,7 +411,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1019, name: '手工', route: 'handmake', sub: [
+    tid: 1019, name: '手工', route: 'handmake', icon: 'handmake', sub: [
       { tid: 2143, name: '文具手帐', route: 'handbook' },
       { tid: 2144, name: '轻手作', route: 'light' },
       { tid: 2145, name: '传统手工艺', route: 'traditional' },
@@ -419,7 +421,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1026, name: '健康', route: 'health', sub: [
+    tid: 1026, name: '健康', route: 'health', icon: 'health', sub: [
       { tid: 2179, name: '健康科普', route: 'science' },
       { tid: 2180, name: '养生', route: 'regimen' },
       { tid: 2181, name: '两性知识', route: 'sexes' },
@@ -429,7 +431,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1015, name: '家装房产', route: 'home', sub: [
+    tid: 1015, name: '家装房产', route: 'home', icon: 'home', sub: [
       { tid: 2120, name: '买房租房', route: 'trade' },
       { tid: 2121, name: '家庭装修', route: 'renovation' },
       { tid: 2122, name: '家居展示', route: 'furniture' },
@@ -437,7 +439,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1009, name: '资讯', route: 'information', sub: [
+    tid: 1009, name: '资讯', route: 'information', icon: 'information', sub: [
       { tid: 2080, name: '时政资讯', route: 'politics' },
       { tid: 2081, name: '海外资讯', route: 'overseas' },
       { tid: 2082, name: '社会资讯', route: 'social' },
@@ -445,7 +447,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1007, name: '鬼畜', route: 'kichiku', sub: [
+    tid: 1007, name: '鬼畜', route: 'kichiku', icon: 'kichiku', sub: [
       { tid: 2059, name: '鬼畜调教', route: 'guide' },
       { tid: 2060, name: '鬼畜剧场', route: 'theatre' },
       { tid: 2061, name: '人力VOCALOID', route: 'manual_vocaloid' },
@@ -454,7 +456,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1010, name: '知识', route: 'knowledge', sub: [
+    tid: 1010, name: '知识', route: 'knowledge', icon: 'knowledge', sub: [
       { tid: 2084, name: '应试教育', route: 'exam' },
       { tid: 2085, name: '非应试语言学习', route: 'lang_skill' },
       { tid: 2086, name: '大学专业知识', route: 'campus' },
@@ -470,14 +472,14 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1031, name: '生活经验', route: 'life_experience', sub: [
+    tid: 1031, name: '生活经验', route: 'life_experience', icon: 'life_experience', sub: [
       { tid: 2203, name: '生活技能', route: 'skills' },
       { tid: 2204, name: '办事流程', route: 'procedures' },
       { tid: 2205, name: '婚嫁', route: 'marriage' },
     ],
   },
   {
-    tid: 1030, name: '生活兴趣', route: 'life_joy', sub: [
+    tid: 1030, name: '生活兴趣', route: 'life_joy', icon: 'life_joy', sub: [
       { tid: 2198, name: '休闲玩乐', route: 'leisure' },
       { tid: 2199, name: '线下演出', route: 'on_site' },
       { tid: 2200, name: '文玩文创', route: 'artistic_products' },
@@ -486,7 +488,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1003, name: '音乐', route: 'music', sub: [
+    tid: 1003, name: '音乐', route: 'music', icon: 'music', sub: [
       { tid: 2016, name: '原创音乐', route: 'original' },
       { tid: 2017, name: 'MV', route: 'mv' },
       { tid: 2018, name: '音乐现场', route: 'live' },
@@ -511,7 +513,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1016, name: '户外潮流', route: 'outdoors', sub: [
+    tid: 1016, name: '户外潮流', route: 'outdoors', icon: 'outdoors', sub: [
       { tid: 2124, name: '露营', route: 'camping' },
       { tid: 2125, name: '徒步', route: 'hiking' },
       { tid: 2126, name: '户外探秘', route: 'explore' },
@@ -519,7 +521,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1006, name: '绘画', route: 'painting', sub: [
+    tid: 1006, name: '绘画', route: 'painting', icon: 'painting', sub: [
       { tid: 2055, name: '二次元绘画', route: 'acg' },
       { tid: 2056, name: '非二次元绘画', route: 'none_acg' },
       { tid: 2057, name: '绘画学习', route: 'tutorial' },
@@ -527,7 +529,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1025, name: '亲子', route: 'parenting', sub: [
+    tid: 1025, name: '亲子', route: 'parenting', icon: 'parenting', sub: [
       { tid: 2172, name: '孕产护理', route: 'pregnant_care' },
       { tid: 2173, name: '婴幼护理', route: 'infant_care' },
       { tid: 2174, name: '儿童才艺', route: 'talent' },
@@ -538,7 +540,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1023, name: '三农', route: 'rural', sub: [
+    tid: 1023, name: '三农', route: 'rural', icon: 'rural', sub: [
       { tid: 2162, name: '农村种植', route: 'planting' },
       { tid: 2163, name: '赶海捕鱼', route: 'fishing' },
       { tid: 2164, name: '打野采摘', route: 'harvest' },
@@ -547,7 +549,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1021, name: '小剧场', route: 'shortplay', sub: [
+    tid: 1021, name: '小剧场', route: 'shortplay', icon: 'shortplay', sub: [
       { tid: 2154, name: '剧情演绎', route: 'plot' },
       { tid: 2155, name: '语言类小剧场', route: 'lang' },
       { tid: 2156, name: 'UP主小综艺', route: 'up_variety' },
@@ -555,7 +557,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1018, name: '体育运动', route: 'sports', sub: [
+    tid: 1018, name: '体育运动', route: 'sports', icon: 'sports', sub: [
       { tid: 2133, name: '潮流运动', route: 'trend' },
       { tid: 2134, name: '足球', route: 'football' },
       { tid: 2135, name: '篮球', route: 'basketball' },
@@ -569,7 +571,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1012, name: '科技数码', route: 'tech', sub: [
+    tid: 1012, name: '科技数码', route: 'tech', icon: 'tech', sub: [
       { tid: 2099, name: '电脑', route: 'computer' },
       { tid: 2100, name: '手机', route: 'phone' },
       { tid: 2101, name: '平板电脑', route: 'pad' },
@@ -580,7 +582,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1022, name: '旅游出行', route: 'travel', sub: [
+    tid: 1022, name: '旅游出行', route: 'travel', icon: 'travel', sub: [
       { tid: 2158, name: '旅游记录', route: 'record' },
       { tid: 2159, name: '旅游攻略', route: 'strategy' },
       { tid: 2160, name: '城市出行', route: 'city' },
@@ -588,7 +590,7 @@ export const zonesV2: ZoneV2[] = [
     ],
   },
   {
-    tid: 1029, name: 'vlog', route: 'vlog', sub: [
+    tid: 1029, name: 'vlog', route: 'vlog', icon: 'vlog', sub: [
       { tid: 2194, name: '中外生活vlog', route: 'life' },
       { tid: 2195, name: '学生vlog', route: 'student' },
       { tid: 2196, name: '职业vlog', route: 'career' },

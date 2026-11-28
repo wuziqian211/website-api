@@ -4,13 +4,13 @@
  * 作者：晨叶梦春（https://www.yumeharu.top/）
  */
 
-import type { booleanNumber, SendHTMLData, InternalAPIResponse, APIResponse, UserCardData, UserInfoData, UsersInfoItem, UsersInfoData, InternalAPIGetUserInfoData, InternalAPIGetUsersInfoData } from '../assets/types.d.ts';
+import type { booleanNumber, SendHTMLData, InternalAPIResponse, APIResponse, UserCardData, UserInfoData, UsersInfoItem, UsersInfoData, InternalAPIGetUserInfoData, InternalAPIGetUsersInfoData } from '../utils/types.d.ts';
 import type { BodyInit } from 'undici-types';
 
 import fs from 'node:fs';
 import { getEnv } from '@vercel/functions';
-import * as utils from '../assets/utils.js';
-import { ranks, officialVerifyInfo } from '../assets/constants.js';
+import * as utils from '../utils/utils.js';
+import { ranks, officialVerifyInfo } from '../utils/constants.js';
 
 export default {
   async fetch(req: Request): Promise<Response> {
@@ -29,7 +29,7 @@ export default {
           <div><label for="mid">请输入您想要获取信息的用户的 UID（最多 200 个，以逗号分隔）：</label></div>
           <div><input type="text" name="mid" id="mid" value="${utils.encodeHTML(data.mid ?? '')}" pattern="[,;_|\\/\\\\、，；\\s]*(?:(?!0+(?:[,;_|\\/\\\\、，；\\s]|$))\\d+[,;_|\\/\\\\、，；\\s]*)+" inputmode="numeric" autocomplete="off" spellcheck="false" /> <input type="submit" value="获取" /></div>
         </form>` })), // 发送 HTML 响应到客户端
-            sendJSON = <T>(status: number, data: InternalAPIResponse<T>): void => resolve(utils.sendJSON(session, status, data)), // 发送 JSON 数据到客户端
+            sendJSON = <T> (status: number, data: InternalAPIResponse<T>): void => resolve(utils.sendJSON(session, status, data)), // 发送 JSON 数据到客户端
             send = (status: number, data: BodyInit): void => resolve(utils.send(session, status, data)); // 发送其他数据到客户端
 
       const requestMid = params.get('mid');
@@ -74,13 +74,14 @@ export default {
                     </div>
                     <div class="detail">
                       <strong>${utils.encodeHTML(data.name)}</strong>
-                      ${data.sex === '男' ? '<img class="sex" alt="♂️" title="男" src="/assets/male.png" />' : data.sex === '女' ? '<img class="sex" alt="♀️" title="女" src="/assets/female.png" />' : ''}
-                      <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/blackboard/help.html#/?qid=59e2cffdaa69465486497bb35a5ac295"><img class="level" alt="Lv${data.is_senior_member ? '6⚡' : data.level}" title="${data.is_senior_member ? '6 级（硬核会员）' : `${data.level} 级`}" src="/assets/level_${data.is_senior_member ? '6%2B' : data.level}.svg" /></a>
+                      ${data.sex === '男' ? '<span class="icon-font icon-male"></span>' : data.sex === '女' ? '<span class="icon-font icon-female"></span>' : ''}
+                      <a class="icon-font icon-level-${data.is_senior_member ? '6-plus' : data.level}" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/blackboard/help.html#/?qid=379"></a>
                       ${data.vip.status ? data.vip.label.use_img_label && (data.vip.label.img_label_uri_hans || data.vip.label.img_label_uri_hans_static) ? `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://account.bilibili.com/big"><img class="vip" alt="${utils.encodeHTML(data.vip.label.text)}" title="${utils.encodeHTML(data.vip.label.text)}（过期时间：${utils.getDate(data.vip.due_date)}）" src="${utils.toHTTPS(data.vip.label.img_label_uri_hans || data.vip.label.img_label_uri_hans_static)}" /></a>` : `<a class="vip" target="_blank" rel="noopener external nofollow noreferrer" href="https://account.bilibili.com/big" style="${data.vip.label.bg_color ? `background: ${utils.encodeHTML(data.vip.label.bg_color)};` : ''}${data.vip.label.text_color ? `color: ${utils.encodeHTML(data.vip.label.text_color)};` : ''}">${utils.encodeHTML(data.vip.label.text)}</a>` : ''}
                       ${data.nameplate.nid ? `<img class="pendant" alt="${utils.encodeHTML(data.nameplate.name)}" title="${utils.encodeHTML(data.nameplate.name)}（${utils.encodeHTML(data.nameplate.level)}，${utils.encodeHTML(data.nameplate.condition)}）" src="${utils.toHTTPS(data.nameplate.image)}" />` : ''}
-                      ${data.fans_medal.show && data.fans_medal.detail ? `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://live.bilibili.com/p/html/live-fansmedal-wall/?tid=${data.fans_medal.detail.uid}#/view-wall"><div class="fans-medal" style="background: #${utils.encodeHTML(data.fans_medal.detail.medal_color.slice(3, 9))}; border: 1px solid #${utils.encodeHTML(data.fans_medal.detail.medal_color_border.slice(3, 9))};">${data.fans_medal.detail.first_icon ? `<img class="fans-medal-first-icon" alt src="${utils.toHTTPS(data.fans_medal.detail.first_icon)}" />` : ''}<span class="fans-medal-name" style="color: #${utils.encodeHTML(data.fans_medal.detail.medal_color_name.slice(3, 9))}">${utils.encodeHTML(data.fans_medal.detail.medal_name)}</span><span class="fans-medal-level" style="color: #${utils.encodeHTML(data.fans_medal.detail.medal_color_level.slice(3, 9))}">${data.fans_medal.detail.level}</span></div></a>` : ''}
+                      ${data.fans_medal.show && data.fans_medal.detail ? `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://live.bilibili.com/p/html/live-fansmedal-wall/?tid=${data.fans_medal.detail.uid}#/view-wall"><div class="fans-medal${data.fans_medal.detail.first_icon ? ' has-first-icon' : ''}" style="background: #${utils.encodeHTML(data.fans_medal.detail.medal_color.slice(3, 9))}; border: 1px solid #${utils.encodeHTML(data.fans_medal.detail.medal_color_border.slice(3, 9))};">${data.fans_medal.detail.first_icon ? `<img class="fans-medal-first-icon" alt src="${utils.toHTTPS(data.fans_medal.detail.first_icon)}" />` : ''}<span class="fans-medal-name" style="color: #${utils.encodeHTML(data.fans_medal.detail.medal_color_name.slice(3, 9))}">${utils.encodeHTML(data.fans_medal.detail.medal_name)}</span><span class="fans-medal-level" style="color: #${utils.encodeHTML(data.fans_medal.detail.medal_color_level.slice(3, 9))}">${data.fans_medal.detail.level}</span></div></a>` : ''}
                       <br />
-                      <span class="description">UID：${mid}</span>${data.fans_badge ? ' <span class="description">粉丝勋章</span>' : ''}${data.silence || data.control ? ` <span class="notice"><img class="notice-icon" alt="⚠️" /> 该账号封禁中${data.control ? '，且无法查看空间' : ''}</span>` : ''}
+                      <span class="description"><span class="icon-font icon-uid"></span> ${mid}${data.birthday ? ` <span class="icon-font icon-birthday"></span> ${utils.encodeHTML(data.birthday)}` : ''}${data.school?.name ? ` <span class="icon-font icon-school"></span> ${utils.encodeHTML(data.school.name)}` : ''}
+${data.fans_badge ? ' 粉丝勋章' : ''}</span>${data.silence || data.control ? ` <span class="notice"><img class="notice-icon" alt="⚠️" /> 该账号封禁中${data.control ? '，且无法查看空间' : ''}</span>` : ''}
                       <br />
                       ${data.attestation.type ? `${[1, 2].includes(data.attestation.type) ? `<img class="official-icon icon-personal" alt="⚡" title="UP 主${data.attestation.type === 1 ? '专业' : ''}认证" /> <strong class="text-personal">bilibili UP 主${data.attestation.type === 1 ? '专业' : ''}认证` : data.attestation.type === 3 ? `<img class="official-icon icon-business" alt="⚡" title="机构认证" /> <strong class="text-business">bilibili 机构认证${officialPrefixSuffix}` : `<img class="official-icon" alt="⚡" title="${data.attestation.common_info.prefix} src="${utils.toHTTPS(data.attestation.icon)}" /"> <strong class="text-personal">${data.attestation.common_info.prefix}`}${data.attestation.common_info.title ? '：' : ''}</strong>${utils.encodeHTML(data.attestation.common_info.title)}${data.attestation.desc ? `<span class="description">（${utils.encodeHTML(data.attestation.desc)}）</span>` : ''}<br />` : ''}
                       ${data.profession.is_show ? `<img class="official-icon icon-profession" alt="Ⓥ" title="职业资质认证" /> 职业资质认证：${data.profession.title ? `${utils.encodeHTML(data.profession.title)} ` : ''}${utils.encodeHTML(data.profession.department || data.profession.name)}<br />` : ''}
@@ -89,12 +90,10 @@ export default {
                     </div>
                     <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${mid}"></a>
                   </div>
-                  <strong>用户权限等级：</strong>${ranks.has(data.rank) ? `${ranks.get(data.rank)}（${data.rank}）` : data.rank}<br />
-                  <strong>生日：</strong>${data.birthday ? utils.encodeHTML(data.birthday) : '保密'}<br />
-                  ${data.school?.name ? `<strong>学校：</strong>${utils.encodeHTML(data.school.name)}<br />` : ''}
-                  <strong>关注数：</strong>${utils.getNumber(data.following)}<br />
-                  <strong>粉丝数：</strong>${utils.getNumber(data.follower)}<br />
-                  <strong>个性签名：</strong><br />
+                  <strong><span class="icon-font icon-dynamic"></span> 用户权限等级：</strong>${ranks.has(data.rank) ? `${ranks.get(data.rank)}（${data.rank}）` : data.rank}<br />
+                  <strong><span class="icon-font icon-following"></span> 关注数：</strong>${utils.getNumber(data.following)}<br />
+                  <strong><span class="icon-font icon-fans"></span> 粉丝数：</strong>${utils.getNumber(data.follower)}<br />
+                  <strong><span class="icon-font icon-docs"></span> 个性签名：</strong><br />
                   ${utils.markText(data.sign)}`;
                 sendHTML(200, { title: `${data.name} 的信息`, appleTouchIcon: utils.toHTTPS(data.face), imageBackground: data.top_photo_v2.l_200h_img || data.top_photo_v2.l_img || data.top_photo || '/assets/top-photo.png', content, mid: requestMid });
                 break;
@@ -140,7 +139,7 @@ export default {
                     }
                   } else {
                     responseHeaders.set('Content-Type', 'image/jpeg');
-                    send(404, fs.createReadStream('./assets/noface.jpg'));
+                    send(404, fs.createReadStream('./assets/fallbacks/noface.jpg'));
                   }
                 }
               }
@@ -153,7 +152,7 @@ export default {
                 }
               } else {
                 responseHeaders.set('Content-Type', 'image/jpeg');
-                send(404, fs.createReadStream('./assets/noface.jpg'));
+                send(404, fs.createReadStream('./assets/fallbacks/noface.jpg'));
               }
             }
             break;
@@ -218,15 +217,15 @@ export default {
                       </div>
                       <div class="detail">
                         <strong>${utils.encodeHTML(u.name)}</strong>
-                        ${u.sex === '男' ? '<img class="sex" alt="♂️" title="男" src="/assets/male.png" />' : u.sex === '女' ? '<img class="sex" alt="♀️" title="女" src="/assets/female.png" />' : ''}
-                        <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/blackboard/help.html#/?qid=59e2cffdaa69465486497bb35a5ac295"><img class="level" alt="Lv${u.is_senior_member ? '6⚡' : u.level}" title="${u.is_senior_member ? '6 级（硬核会员）' : `${u.level} 级`}" src="/assets/level_${u.is_senior_member ? '6%2B' : u.level}.svg" /></a>
+                        ${u.sex === '男' ? '<span class="icon-font icon-male"></span>' : u.sex === '女' ? '<span class="icon-font icon-female"></span>' : ''}
+                        <a class="icon-font icon-level-${u.is_senior_member ? '6-plus' : u.level}" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/blackboard/help.html#/?qid=379"></a>
                         ${u.vip.status ? u.vip.label.use_img_label && (u.vip.label.img_label_uri_hans || u.vip.label.img_label_uri_hans_static) ? `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://account.bilibili.com/big"><img class="vip" alt="${utils.encodeHTML(u.vip.label.text)}" title="${utils.encodeHTML(u.vip.label.text)}（过期时间：${utils.getDate(u.vip.due_date)}）" src="${utils.toHTTPS(u.vip.label.img_label_uri_hans || u.vip.label.img_label_uri_hans_static)}" /></a>` : `<a class="vip" target="_blank" rel="noopener external nofollow noreferrer" href="https://account.bilibili.com/big" style="${u.vip.label.bg_color ? `background: ${utils.encodeHTML(u.vip.label.bg_color)};` : ''}${u.vip.label.text_color ? `color: ${utils.encodeHTML(u.vip.label.text_color)};` : ''}">${utils.encodeHTML(u.vip.label.text)}</a>` : ''}
                         ${u.nameplate.nid ? `<img class="pendant" alt="${utils.encodeHTML(u.nameplate.name)}" title="${utils.encodeHTML(u.nameplate.name)}（${utils.encodeHTML(u.nameplate.level)}，${utils.encodeHTML(u.nameplate.condition)}）" src="${utils.toHTTPS(u.nameplate.image)}" />` : ''}
                         <br />
-                        <span class="description">UID：${u.mid}</span>${u.silence ? ' <span class="notice"><img class="notice-icon" alt="⚠️" /> 该账号封禁中</span>' : ''}
+                        <span class="description"><span class="icon-font icon-uid"></span> ${u.mid}</span>${u.silence ? ' <span class="notice"><img class="notice-icon" alt="⚠️" /> 该账号封禁中</span>' : ''}
                         <br />
                         ${u.attestation.type ? `${[1, 2].includes(u.attestation.type) ? `<img class="official-icon icon-personal" alt="⚡" title="UP 主${u.attestation.type === 1 ? '专业' : ''}认证" /> <strong class="text-personal">bilibili UP 主${u.attestation.type === 1 ? '专业' : ''}认证` : u.attestation.type === 3 ? `<img class="official-icon icon-business" alt="⚡" title="机构认证" /> <strong class="text-business">bilibili 机构认证${officialPrefixSuffix}` : `<img class="official-icon" alt="⚡" title="${u.attestation.common_info.prefix} src="${utils.toHTTPS(u.attestation.icon)}" /"> <strong class="text-personal">${u.attestation.common_info.prefix}`}${u.attestation.common_info.title ? '：' : ''}</strong>${utils.encodeHTML(u.attestation.common_info.title)}${u.attestation.desc ? `<span class="description">（${utils.encodeHTML(u.attestation.desc)}）</span>` : ''}<br />` : ''}
-                        <strong>用户权限等级：</strong>${ranks.has(u.rank) ? `${ranks.get(u.rank)}（${u.rank}）` : u.rank}<br />
+                        <strong><span class="icon-font icon-dynamic"></span> 用户权限等级：</strong>${ranks.has(u.rank) ? `${ranks.get(u.rank)}（${u.rank}）` : u.rank}<br />
                         <span class="description">${utils.markText(u.sign)}</span>
                       </div>
                       <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${u.mid}"></a>
@@ -264,7 +263,7 @@ export default {
             if (!requestMid) { // 没有设置 UID 参数，回复随机头像
               const faces = ['1-22', '1-33', '2-22', '2-33', '3-22', '3-33', '4-22', '4-33', '5-22', '5-33', '6-33'];
               responseHeaders.set('Content-Type', 'image/jpeg');
-              send(200, fs.createReadStream(`./assets/${faces[Math.floor(Math.random() * faces.length)]}.jpg`));
+              send(200, fs.createReadStream(`./assets/random-faces/${faces[Math.floor(Math.random() * faces.length)]}.jpg`));
             } else { // 设置了 UID 参数但无效，回复默认头像
               if (responseAttributes.includes('ERRORWHENFAILED') && fetchDest !== 2) {
                 if (fetchDest === 1) {
@@ -276,7 +275,7 @@ export default {
                 }
               } else {
                 responseHeaders.set('Content-Type', 'image/jpeg');
-                send(400, fs.createReadStream('./assets/noface.jpg'));
+                send(400, fs.createReadStream('./assets/fallbacks/noface.jpg'));
               }
             }
             break;

@@ -4,13 +4,13 @@
  * 作者：晨叶梦春（https://www.yumeharu.top/）
  */
 
-import type { SendHTMLData, InternalAPIResponse, APIResponse, HistoryData, VideoInfoData, VideoPlayUrlData, InternalAPIGetVideoInfoData, BangumiAPIResponse, BangumiMediaData, BangumiSeasonData, BangumiPlayUrlData } from '../assets/types.d.ts';
+import type { SendHTMLData, InternalAPIResponse, APIResponse, HistoryData, VideoInfoData, VideoPlayUrlData, InternalAPIGetVideoInfoData, BangumiAPIResponse, BangumiMediaData, BangumiSeasonData, BangumiPlayUrlData } from '../utils/types.d.ts';
 import type { BodyInit } from 'undici-types';
 
 import fs from 'node:fs';
 import { getEnv } from '@vercel/functions';
-import * as utils from '../assets/utils.js';
-import { zones, zonesV2, states, mediaTypes } from '../assets/constants.js';
+import * as utils from '../utils/utils.js';
+import { zones, zonesV2, states, mediaTypes } from '../utils/constants.js';
 
 export default {
   async fetch(req: Request): Promise<Response> {
@@ -30,7 +30,7 @@ export default {
           <div><input type="text" name="vid" id="vid" value="${utils.encodeHTML(data.vid ?? '')}" placeholder="av…/BV…/md…/ss…/ep…" pattern="[Bb][Vv]1[1-9A-HJ-NP-Za-km-z]{9}|(?:[Aa][Vv]|[Mm][Dd]|[Ss][Ss]|[Ee][Pp])?(?!0+$)\\d+" maxlength="20" autocomplete="off" spellcheck="false" /> <input type="submit" value="获取" /></div>
           <div><input type="checkbox" name="force" id="force" value="true"${requestForce ? ' checked' : ''} autocomplete="off" /><label for="force">强制获取信息（仅适用于获取编号为 AV 号或 BV 号的视频的信息）</label></div>
         </form>` })), // 发送 HTML 响应到客户端
-            sendJSON = <T>(status: number, data: InternalAPIResponse<T>): void => resolve(utils.sendJSON(session, status, data)), // 发送 JSON 数据到客户端
+            sendJSON = <T> (status: number, data: InternalAPIResponse<T>): void => resolve(utils.sendJSON(session, status, data)), // 发送 JSON 数据到客户端
             send = (status: number, data: BodyInit): void => resolve(utils.send(session, status, data)); // 发送其他数据到客户端
 
       const requestVid = params.get('vid'),
@@ -60,7 +60,7 @@ export default {
                 }
               } else {
                 responseHeaders.set('Content-Type', 'image/png');
-                send(400, fs.createReadStream('./assets/nocover.png'));
+                send(400, fs.createReadStream('./assets/fallbacks/nocover.png'));
               }
               break;
             default: // 回复 JSON
@@ -115,13 +115,13 @@ export default {
                   let zone = data.tname ? utils.encodeHTML(data.tname) : '未知';
                   const mainZone = zones.find(m => m.tid === data.tid);
                   if (mainZone) {
-                    zone = `<a ${mainZone.expired ? 'class="broken" ' : ''}target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/${mainZone.url}">${mainZone.name}</a>${mainZone.expired ? '<span class="description">（已下线）</span>' : ''}`;
+                    zone = `<a ${mainZone.expired ? 'class="broken" ' : ''}target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/${mainZone.url}">${mainZone.icon ? `<img class="zone" alt title="${mainZone.name}" src="/assets/icons/zone-icons/${mainZone.icon}.svg" /> ` : ''}${mainZone.name}</a>${mainZone.expired ? '<span class="description">（已下线）</span>' : ''}`;
                   } else {
                     for (const m of zones) {
                       if (m.sub) {
                         const subZone = m.sub.find(s => s.tid === data.tid);
                         if (subZone) {
-                          zone = `<a ${m.expired ? 'class="broken" ' : ''}target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/${m.url}">${m.name}</a>${m.expired ? '<span class="description">（已下线）</span>' : ''} &gt; <a ${subZone.expired ? 'class="broken" ' : ''}target="_blank" rel="noopener external nofollow noreferrer" title="${subZone.desc ?? ''}" href="https://www.bilibili.com/${subZone.url}">${subZone.name}</a>${subZone.expired ? '<span class="description">（已下线）</span>' : ''}`;
+                          zone = `<a ${m.expired ? 'class="broken" ' : ''}target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/${m.url}">${m.icon ? `<img class="zone" alt title="${m.name}" src="/assets/icons/zone-icons/${m.icon}.svg" /> ` : ''}${m.name}</a>${m.expired ? '<span class="description">（已下线）</span>' : ''} &gt; <a ${subZone.expired ? 'class="broken" ' : ''}target="_blank" rel="noopener external nofollow noreferrer" title="${subZone.desc ?? ''}" href="https://www.bilibili.com/${subZone.url}">${subZone.name}</a>${subZone.expired ? '<span class="description">（已下线）</span>' : ''}`;
                           break;
                         }
                       }
@@ -131,13 +131,13 @@ export default {
                   let zoneV2 = data.tname_v2 ? utils.encodeHTML(data.tname_v2) : '未知';
                   const parentZone = zonesV2.find(p => p.tid === data.tid_v2);
                   if (parentZone) {
-                    zoneV2 = `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/c/${parentZone.route}/">${parentZone.name}</a>`;
+                    zoneV2 = `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/c/${parentZone.route}/">${parentZone.icon ? `<img class="zone" alt title="${parentZone.name}" src="/assets/icons/zone-v2-icons/${parentZone.icon}.svg" /> ` : ''}${parentZone.name}</a>`;
                   } else {
                     for (const p of zonesV2) {
                       if (p.sub) {
                         const subZone = p.sub.find(s => s.tid === data.tid_v2);
                         if (subZone) {
-                          zoneV2 = `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/c/${p.route}/">${p.name}</a> &gt; ${subZone.name}`;
+                          zoneV2 = `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/c/${p.route}/">${p.icon ? `<img class="zone" alt title="${p.name}" src="/assets/icons/zone-v2-icons/${p.icon}.svg" /> ` : ''}${p.name}</a> &gt; ${subZone.name}`;
                           break;
                         }
                       }
@@ -155,14 +155,14 @@ export default {
                         ${data.state !== 0 ? `<span class="notice"><img class="notice-icon" alt="⚠️" /> ${data.state && states.has(data.state) ? states.get(data.state) : '该视频存在未知问题'}</span><br />` : ''}
                         ${data.forward ? `<span class="notice"><img class="notice-icon" alt="⚠️" /> 本视频已与 <a href="?vid=${utils.toBV(data.forward)}">${utils.toBV(data.forward)}</a> 撞车</span><br />` : ''}
                         ${data.argue_info.argue_msg ? `<span class="notice"><img class="notice-icon" alt="⚠️" /> ${utils.encodeHTML(data.argue_info.argue_msg)}</span><br />` : ''}
-                        ${data.videos}P ${utils.getTime(data.duration)} ${data.copyright === 1 ? '自制' : data.copyright === 2 ? '转载' : ''}${data.rights?.no_reprint ? '（未经作者授权，禁止转载）' : ''}${data.rights?.is_cooperation ? ' 合作' : ''}${data.rights && 'is_stein_gate' in data.rights && data.rights.is_stein_gate ? ' 互动' : ''}${data.rights && 'is_360' in data.rights && data.rights.is_360 ? ' 全景' : ''}${'honor' in data.honor_reply && data.honor_reply.honor?.some(h => h.type !== 3) ? ` ${data.honor_reply.honor.filter(h => h.type !== 3).map(h => utils.encodeHTML(h.desc)).join(' ')}` : ''}${data.stat.evaluation ? ` ${utils.encodeHTML(data.stat.evaluation)}` : ''}${data.stat.now_rank ? ` 当前排名第 ${data.stat.now_rank} 名` : ''}${data.stat.his_rank ? ` 历史最高排名第 ${data.stat.his_rank} 名` : ''}
+                        <span class="description"><span class="icon-font icon-parts"></span> ${data.videos}P <span class="icon-font icon-duration"></span> ${utils.getTime(data.duration)} <span class="icon-font icon-copy"></span> ${data.copyright === 1 ? '自制' : data.copyright === 2 ? '转载' : '未知'}${data.rights?.no_reprint ? '（未经作者授权，禁止转载）' : ''}${data.stat.now_rank ? ` <span class="icon-font icon-hot"></span> 当前第 ${data.stat.now_rank} 名` : ''}${data.stat.his_rank ? ` <span class="icon-font icon-hot"></span> 历史最高第 ${data.stat.his_rank} 名` : ''}${data.rights?.is_cooperation ? ' 合作' : ''}${data.rights && 'is_stein_gate' in data.rights && data.rights.is_stein_gate ? ' 互动' : ''}${data.rights && 'is_360' in data.rights && data.rights.is_360 ? ' 全景' : ''}${'honor' in data.honor_reply && data.honor_reply.honor?.some(h => h.type !== 3) ? ` ${data.honor_reply.honor.filter(h => h.type !== 3).map(h => utils.encodeHTML(h.desc)).join(' ')}` : ''}${data.stat.evaluation ? ` ${utils.encodeHTML(data.stat.evaluation)}` : ''}</span>
                       </div>
                       <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/video/${vid}/"></a>
                     </div>
-                    <strong>分区（旧）：</strong>${zone}<br />
-                    <strong>分区（新）：</strong>${zoneV2}<br />
-                    <strong>${data.state === -40 ? '审核通过' : '投稿/审核通过'}时间：</strong>${utils.getDateHTML(data.ctime * 1000)}<span class="description">（可能不准确）</span><br />
-                    <strong>${data.state === -40 ? '投稿' : '发布'}时间：</strong>${utils.getDateHTML(data.pubdate * 1000)}
+                    <strong><span class="icon-font icon-list"></span> 分区（旧）：</strong>${zone}<br />
+                    <strong><span class="icon-font icon-grid"></span> 分区（新）：</strong>${zoneV2}<br />
+                    <strong><span class="icon-font icon-upload"></span> ${data.state === -40 ? '审核通过' : '投稿/审核通过'}时间：</strong>${utils.getDateHTML(data.ctime * 1000)}<span class="description">（可能不准确）</span><br />
+                    <strong><span class="icon-font icon-time"></span> ${data.state === -40 ? '投稿' : '发布'}时间：</strong>${utils.getDateHTML(data.pubdate * 1000)}
                     <table>
                       <thead>
                         <tr><th>播放</th><th>弹幕</th><th>评论</th><th>点赞</th><th>投币</th><th>收藏</th><th>分享</th></tr>
@@ -172,7 +172,7 @@ export default {
                       </tbody>
                     </table>
                     ${data.rights?.is_cooperation && data.staff ? `
-                    <strong>合作成员：</strong>
+                    <strong><span class="icon-font icon-following"></span> 合作成员：</strong>
                     <div class="grid user-list">
                       ${data.staff.map(u => `
                       <div class="grid-item main-info image-background" id="user-${u.mid}" style="--background-image: url(${utils.toHTTPS(u.face)});">
@@ -183,7 +183,7 @@ export default {
                         <div class="detail">
                           <strong>${utils.encodeHTML(u.name)}</strong> ${utils.encodeHTML(u.title)}<br />
                           ${[0, 1].includes(u.official.type) ? `<img class="official-icon icon-${u.official.type === 0 ? 'personal" alt="⚡" title="UP 主认证" /> <strong class="text-personal">bilibili UP 主' : 'business" alt="⚡" title="机构认证" /> <strong class="text-business">bilibili 机构'}认证${u.official.title ? '：' : ''}</strong>${utils.encodeHTML(u.official.title)}${u.official.desc ? `<span class="description">（${utils.encodeHTML(u.official.desc)}）</span>` : ''}<br />` : ''}
-                          <strong>粉丝数：</strong>${utils.getNumber(u.follower)}
+                          <strong><span class="icon-font icon-fans"></span> 粉丝数：</strong>${utils.getNumber(u.follower)}
                         </div>
                         <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${u.mid}"></a>
                       </div>`).join('')}
@@ -207,14 +207,14 @@ export default {
                         </div>` : ''}
                         <div class="detail">
                           <strong>${utils.encodeHTML(p.part)}</strong>${p.duration ? ` ${utils.getTime(p.duration)}` : ''}${p.dimension?.height && p.dimension?.width ? ` <span class="description">${p.dimension.rotate ? `${p.dimension.height}×${p.dimension.width}` : `${p.dimension.width}×${p.dimension.height}`}</span>` : ''}<br />
-                          ${p.ctime ? `<strong>投稿/审核通过时间：</strong>${utils.getDateHTML(p.ctime * 1000)}<br />` : ''}
-                          <strong>cid：</strong>${p.cid || '未知'}
+                          ${p.ctime ? `<strong><span class="icon-font icon-upload"></span> 投稿/审核通过时间：</strong>${utils.getDateHTML(p.ctime * 1000)}<br />` : ''}
+                          <strong><span class="icon-font icon-series"></span> cid：</strong>${p.cid || '未知'}
                         </div>
                         <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/video/${vid}/?p=${p.page}"></a>
                       </div>`).join('')}
                     </div>` : ''}
-                    ${data.dynamic ? `<strong>同步发布动态的文字内容：</strong>${utils.markText(data.dynamic)}<br />` : ''}
-                    <strong>简介：</strong><br />
+                    ${data.dynamic ? `<strong><span class="icon-font icon-topic"></span> 对应动态的文字内容：</strong>${utils.markText(data.dynamic)}<br />` : ''}
+                    <strong><span class="icon-font icon-docs"></span> 简介：</strong><br />
                     ${data.desc_v2 ? data.desc_v2.map(d => d.type === 2 ? `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${d.biz_id}">@${utils.encodeHTML(d.raw_text)} </a>` : utils.markText(d.raw_text)).join('') : utils.markText(data.desc)}`;
                   sendHTML(200, { title: `${data.title} 的信息`, imageBackground: data.pic, content, vid: requestVid });
                   break;
@@ -273,7 +273,7 @@ export default {
                       }
                     } else {
                       responseHeaders.set('Content-Type', 'image/png');
-                      send(404, fs.createReadStream('./assets/nocover.png'));
+                      send(404, fs.createReadStream('./assets/fallbacks/nocover.png'));
                     }
                   }
                 }
@@ -286,7 +286,7 @@ export default {
                   }
                 } else {
                   responseHeaders.set('Content-Type', 'image/png');
-                  send(404, fs.createReadStream('./assets/nocover.png'));
+                  send(404, fs.createReadStream('./assets/fallbacks/nocover.png'));
                 }
               }
               break;
@@ -319,7 +319,7 @@ export default {
                         sendHTML(400, { title: '获取视频数据失败', newStyle: true, content: '获取视频数据失败，请稍后重试 awa', vid: requestVid });
                       } else {
                         responseHeaders.set('Content-Type', 'video/mp4');
-                        send(fetchDest === 3 ? 200 : 400, fs.createReadStream('./assets/error.mp4'));
+                        send(fetchDest === 3 ? 200 : 400, fs.createReadStream('./assets/fallbacks/error.mp4'));
                       }
                     }
                   } else { // 视频地址获取失败
@@ -329,7 +329,7 @@ export default {
                           如果您想下载视频，最好使用其他工具哟 awa`, vid: requestVid });
                     } else {
                       responseHeaders.set('Content-Type', 'video/mp4');
-                      send(fetchDest === 3 ? 200 : 403, fs.createReadStream('./assets/error.mp4'));
+                      send(fetchDest === 3 ? 200 : 403, fs.createReadStream('./assets/fallbacks/error.mp4'));
                     }
                   }
                 } else { // 客户端提供的分 P 参数无效
@@ -337,7 +337,7 @@ export default {
                     sendHTML(404, { title: '无法获取视频数据', newStyle: true, content: '获取视频数据失败，您可能输入了错误的分 P 哟 qwq', vid: requestVid });
                   } else {
                     responseHeaders.set('Content-Type', 'video/mp4');
-                    send(fetchDest === 3 ? 200 : 404, fs.createReadStream('./assets/error.mp4'));
+                    send(fetchDest === 3 ? 200 : 404, fs.createReadStream('./assets/fallbacks/error.mp4'));
                   }
                 }
               } else { // 视频无效
@@ -345,7 +345,7 @@ export default {
                   sendHTML(404, { title: '无法获取视频数据', newStyle: true, content: '获取视频数据失败，您想获取的视频可能不存在哟 qwq', vid: requestVid });
                 } else {
                   responseHeaders.set('Content-Type', 'video/mp4');
-                  send(fetchDest === 3 ? 200 : 404, fs.createReadStream('./assets/error.mp4'));
+                  send(fetchDest === 3 ? 200 : 404, fs.createReadStream('./assets/fallbacks/error.mp4'));
                 }
               }
               break;
@@ -435,7 +435,7 @@ export default {
                       <div class="detail">
                         <strong>${utils.encodeHTML(result.media.title)}</strong><br />
                         <span class="description">${result.media.season_id ? `<a href="?vid=ss${result.media.season_id}">ss${result.media.season_id}</a>，` : ''}md${result.media.media_id}</span><br />
-                        ${utils.encodeHTML(result.media.type_name)} ${utils.encodeHTML(result.media.new_ep?.index_show)} ${result.media.areas.map(a => utils.encodeHTML(a.name)).join('、')} ${result.media.rating ? `${result.media.rating.score ? `${result.media.rating.score.toFixed(1)} 分` : ''}（共 ${result.media.rating.count} 人评分）` : '暂无评分'}
+                        ${utils.encodeHTML(result.media.type_name)}${result.media.new_ep?.index_show ? ` ${utils.encodeHTML(result.media.new_ep?.index_show)}` : ''} ${result.media.areas.map(a => utils.encodeHTML(a.name)).join('、')} ${result.media.rating ? `${result.media.rating.score ? `${result.media.rating.score.toFixed(1)} 分` : ''}（共 ${result.media.rating.count} 人评分）` : '暂无评分'}
                       </div>
                       <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/media/md${vid}"></a>
                     </div>
@@ -482,7 +482,7 @@ export default {
                       }
                     } else {
                       responseHeaders.set('Content-Type', 'image/png');
-                      send(404, fs.createReadStream('./assets/nocover.png'));
+                      send(404, fs.createReadStream('./assets/fallbacks/nocover.png'));
                     }
                   }
                 }
@@ -495,7 +495,7 @@ export default {
                   }
                 } else {
                   responseHeaders.set('Content-Type', 'image/png');
-                  send(404, fs.createReadStream('./assets/nocover.png'));
+                  send(404, fs.createReadStream('./assets/fallbacks/nocover.png'));
                 }
               }
               break;
@@ -509,7 +509,7 @@ export default {
                   sendHTML(404, { title: '无法获取视频数据', newStyle: true, content: '获取视频数据失败，您想获取的剧集可能不存在哟 qwq', vid: requestVid });
                 } else {
                   responseHeaders.set('Content-Type', 'video/mp4');
-                  send(fetchDest === 3 ? 200 : 404, fs.createReadStream('./assets/error.mp4'));
+                  send(fetchDest === 3 ? 200 : 404, fs.createReadStream('./assets/fallbacks/error.mp4'));
                 }
               }
               break;
@@ -558,11 +558,11 @@ export default {
                       </div>
                       <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ss${result.season_id}"></a>
                     </div>
-                    <strong>发布时间：</strong>${utils.encodeHTML(result.publish.pub_time)}<br />
-                    ${result.record ? `<strong>备案号：</strong>${utils.encodeHTML(result.record)}<br />` : ''}
+                    <strong><span class="icon-font icon-time"></span> 发布时间：</strong>${utils.encodeHTML(result.publish.pub_time)}<br />
+                    ${result.record ? `<strong><span class="icon-font icon-dynamic"></span> 备案号：</strong>${utils.encodeHTML(result.record)}<br />` : ''}
                     ${result.actors || result.staff ? `
                     <details>
-                      <summary>查看制作人员信息</summary>
+                      <summary><span class="icon-following icon-grid"></span> 查看制作人员信息</summary>
                       <div class="details">
                         ${result.actors ? `<strong>角色配音：</strong><br />${utils.encodeHTML(result.actors)}<br />` : ''}
                         ${result.staff ? `<strong>制作人员：</strong><br />${utils.encodeHTML(result.staff)}` : ''}
@@ -585,11 +585,11 @@ export default {
                       </div>
                       <div class="detail">
                         <strong>${utils.encodeHTML(result.up_info.uname)}</strong><br />
-                        <strong>粉丝数：</strong>${utils.getNumber(result.up_info.follower)}
+                        <strong><span class="icon-font icon-fans"></span> 粉丝数：</strong>${utils.getNumber(result.up_info.follower)}
                       </div>
                       <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${result.up_info.mid}"></a>
                     </div>` : ''}
-                    <strong>正片：</strong>
+                    <strong><span class="icon-font icon-parts"></span> 正片：</strong>
                     <div class="grid part-list">
                       ${result.episodes.map(p => `
                       <div class="grid-item main-info">
@@ -600,14 +600,14 @@ export default {
                         </div>` : ''}
                         <div class="detail">
                           <strong>${utils.encodeHTML(p.long_title)}</strong>${p.duration ? ` ${utils.getTime(p.duration / 1000)}` : ''}${p.dimension?.height && p.dimension?.width ? ` <span class="description">${p.dimension.rotate ? `${p.dimension.height}×${p.dimension.width}` : `${p.dimension.width}×${p.dimension.height}`}</span>` : ''}${p.badge ? ` ${p.badge}` : ''}<br />
-                          <strong>发布时间：</strong>${utils.getDateHTML(p.pub_time * 1000)}<br />
-                          <strong>cid：</strong>${p.cid} <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}">ep${p.id}</a> <a href="?vid=${utils.encodeHTML(p.bvid)}">${utils.encodeHTML(p.bvid)}</a>
+                          <strong><span class="icon-font icon-time"></span> 发布时间：</strong>${utils.getDateHTML(p.pub_time * 1000)}<br />
+                          <strong><span class="icon-font icon-series"></span> cid：</strong>${p.cid} <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}">ep${p.id}</a> <a href="?vid=${utils.encodeHTML(p.bvid)}">${utils.encodeHTML(p.bvid)}</a>
                         </div>
                         <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}"></a>
                       </div>`).join('')}
                     </div>
                     ${result.section ? result.section.map(s => `
-                    <strong>${utils.encodeHTML(s.title)}：</strong>
+                    <strong><span class="icon-font icon-parts"></span> ${utils.encodeHTML(s.title)}：</strong>
                     <div class="grid part-list">
                       ${s.episodes.map(p => s.type === 5 ? `
                       <div class="grid-item main-info">
@@ -617,8 +617,8 @@ export default {
                         </div>` : ''}
                         <div class="detail">
                           <strong>${utils.encodeHTML(p.title)}</strong>${p.badge ? ` ${utils.encodeHTML(p.badge)}` : ''}<br />
-                          ${p.pub_time ? `<strong>发布时间：</strong>${utils.getDateHTML(p.pub_time * 1000)}<br />` : ''}
-                          ${p.cid ? `<strong>cid：</strong>${p.cid} ` : ''}${p.id ? `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}">ep${p.id}</a> ` : ''}<a href="?vid=${utils.toBV(p.aid)}">${utils.toBV(p.aid)}</a>
+                          ${p.pub_time ? `<strong><span class="icon-font icon-time"></span> 发布时间：</strong>${utils.getDateHTML(p.pub_time * 1000)}<br />` : ''}
+                          ${p.cid ? `<strong><span class="icon-font icon-series"></span> cid：</strong>${p.cid} ` : ''}${p.id ? `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}">ep${p.id}</a> ` : ''}<a href="?vid=${utils.toBV(p.aid)}">${utils.toBV(p.aid)}</a>
                         </div>
                         <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/video/${utils.toBV(p.aid)}/"></a>
                       </div>` : `
@@ -630,8 +630,8 @@ export default {
                         </div>` : ''}
                         <div class="detail">
                           <strong>${utils.encodeHTML(p.long_title)}</strong>${p.duration ? ` ${utils.getTime(p.duration / 1000)}` : ''}${p.dimension?.height && p.dimension?.width ? ` <span class="description">${p.dimension.rotate ? `${p.dimension.height}×${p.dimension.width}` : `${p.dimension.width}×${p.dimension.height}`}</span>` : ''}${p.badge ? ` ${utils.encodeHTML(p.badge)}` : ''}<br />
-                          ${p.pub_time ? `<strong>发布时间：</strong>${utils.getDateHTML(p.pub_time * 1000)}<br />` : ''}
-                          ${p.cid ? `<strong>cid：</strong>${p.cid} ` : ''}<a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}">ep${p.id}</a> <a href="?vid=${utils.toBV(p.aid)}">${utils.toBV(p.aid)}</a>
+                          ${p.pub_time ? `<strong><span class="icon-font icon-time"></span> 发布时间：</strong>${utils.getDateHTML(p.pub_time * 1000)}<br />` : ''}
+                          ${p.cid ? `<strong><span class="icon-font icon-series"></span> cid：</strong>${p.cid} ` : ''}<a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}">ep${p.id}</a> <a href="?vid=${utils.toBV(p.aid)}">${utils.toBV(p.aid)}</a>
                         </div>
                         <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}"></a>
                       </div>`).join('')}
@@ -680,7 +680,7 @@ export default {
                       }
                     } else {
                       responseHeaders.set('Content-Type', 'image/png');
-                      send(404, fs.createReadStream('./assets/nocover.png'));
+                      send(404, fs.createReadStream('./assets/fallbacks/nocover.png'));
                     }
                   }
                 }
@@ -693,7 +693,7 @@ export default {
                   }
                 } else {
                   responseHeaders.set('Content-Type', 'image/png');
-                  send(404, fs.createReadStream('./assets/nocover.png'));
+                  send(404, fs.createReadStream('./assets/fallbacks/nocover.png'));
                 }
               }
               break;
@@ -743,7 +743,7 @@ export default {
                         sendHTML(400, { title: '获取视频数据失败', newStyle: true, content: '获取这一集的视频数据失败，请稍后重试 awa', vid: requestVid });
                       } else {
                         responseHeaders.set('Content-Type', 'video/mp4');
-                        send(fetchDest === 3 ? 200 : 400, fs.createReadStream('./assets/error.mp4'));
+                        send(fetchDest === 3 ? 200 : 400, fs.createReadStream('./assets/fallbacks/error.mp4'));
                       }
                     }
                   } else { // 视频地址获取失败
@@ -753,7 +753,7 @@ export default {
                         如果您想下载这一集，最好使用其他工具哟 awa`, vid: requestVid });
                     } else {
                       responseHeaders.set('Content-Type', 'video/mp4');
-                      send(fetchDest === 3 ? 200 : 403, fs.createReadStream('./assets/error.mp4'));
+                      send(fetchDest === 3 ? 200 : 403, fs.createReadStream('./assets/fallbacks/error.mp4'));
                     }
                   }
                 } else { // 客户端提供的集号参数无效
@@ -761,7 +761,7 @@ export default {
                     sendHTML(404, { title: '无法获取视频数据', newStyle: true, content: '获取这一集的视频数据失败，您可能输入了错误的集号哟 qwq', vid: requestVid });
                   } else {
                     responseHeaders.set('Content-Type', 'video/mp4');
-                    send(fetchDest === 3 ? 200 : 404, fs.createReadStream('./assets/error.mp4'));
+                    send(fetchDest === 3 ? 200 : 404, fs.createReadStream('./assets/fallbacks/error.mp4'));
                   }
                 }
               } else { // 剧集无效
@@ -769,7 +769,7 @@ export default {
                   sendHTML(404, { title: '无法获取视频数据', newStyle: true, content: '获取这一集的视频数据失败，您想获取的剧集可能不存在哟 qwq', vid: requestVid });
                 } else {
                   responseHeaders.set('Content-Type', 'video/mp4');
-                  send(fetchDest === 3 ? 200 : 404, fs.createReadStream('./assets/error.mp4'));
+                  send(fetchDest === 3 ? 200 : 404, fs.createReadStream('./assets/fallbacks/error.mp4'));
                 }
               }
               break;
@@ -824,7 +824,7 @@ export default {
                 }
               } else {
                 responseHeaders.set('Content-Type', 'image/png');
-                send(400, fs.createReadStream('./assets/nocover.png'));
+                send(400, fs.createReadStream('./assets/fallbacks/nocover.png'));
               }
               break;
             default: // 回复 JSON

@@ -1,4 +1,4 @@
-import type { numericString, InternalAPIResponse, SeeUploadResponse, InternalAPIImageUploadData } from '../assets/types.d.ts';
+import type { numericString, InternalAPIResponse, SeeUploadResponse, InternalAPIImageUploadData } from '../utils/types.d.ts';
 import type { BodyInit } from 'undici-types';
 
 interface HashInfo {
@@ -8,7 +8,7 @@ interface HashInfo {
 
 import { geolocation } from '@vercel/functions';
 import { Redis } from '@upstash/redis';
-import * as utils from '../assets/utils.js';
+import * as utils from '../utils/utils.js';
 
 export default {
   async fetch(req: Request): Promise<Response> {
@@ -17,7 +17,7 @@ export default {
           { params, responseHeaders, responseType, isResponseTypeSpecified } = session;
 
     try {
-      const sendJSON = <T>(status: number, data: InternalAPIResponse<T>): void => resolve(utils.sendJSON(session, status, data)),
+      const sendJSON = <T> (status: number, data: InternalAPIResponse<T>): void => resolve(utils.sendJSON(session, status, data)),
             send = (status: number, data: BodyInit): void => resolve(utils.send(session, status, data));
 
       if (responseType === 1) {

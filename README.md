@@ -443,25 +443,20 @@
 | api/index.ts | 用于渲染网站首页的 API |
 | api/modules.ts | [晨叶梦春的小屋](https://www.yumeharu.top/)的一些功能使用的 API |
 | assets/ | 本文件夹包含静态文件，在网站上访问里面的文件会显示文件内容 |
-| assets/\[1-5\]-22.jpg, assets/\[1-6\]-33.jpg | 哔哩哔哩的一些随机头像 |
+| assets/fallbacks/ | 当获取数据时，如果数据不可用，就回应本文件夹中的文件的数据 |
+| assets/icons/ | 哔哩哔哩上的各种图标，包含视频分区、大会员、认证、数字藏品与愚人节限定的 “小会员” 等图标 |
+| assets/random-faces/ | 哔哩哔哩的一些随机头像 |
 | assets/apple-touch-icon.png | 网站图标 |
-| assets/big-vip.svg, assets/business.svg, assets/nft.gif, assets/nft-label.gif, assets/nft-label-oversea.gif, assets/personal.svg, assets/profession.png, assets/small-vip.svg | 哔哩哔哩大会员、机构认证、数字藏品头像（无白色边框）、数字藏品头像、海外版数字藏品头像、UP 主认证、职业资质认证与愚人节限定的 “小会员” 图标 |
-| assets/big-vip_dark.svg, assets/business_dark.svg, assets/personal_dark.svg, assets/small-vip_dark.svg | 深色模式下的哔哩哔哩大会员、机构认证、UP 主认证与愚人节限定的 “小会员” 图标 |
-| assets/constants.ts | 常量定义文件，如用户的权限，视频的分区、状态，番剧的类型 |
-| assets/error.mp4 | 获取视频数据时，如果视频不可用，就回复本文件数据 |
-| assets/female.png, assets/male.png | 表示性别的图片 |
-| assets/iconfont.woff2 | 图标字体文件 |
-| assets/level_\[0-6\].svg, assets/level_6+.svg | 哔哩哔哩用户的等级图片 |
+| assets/freshspace-zpjpp3aqht.woff2 | 图标字体文件 |
 | assets/main.js | 网站页面使用的 JS |
-| assets/nocover.png | 获取视频封面时，如果视频不存在，就回复本文件数据 |
-| assets/noface.jpg | 获取用户头像时，如果用户不存在，就回复本文件数据 |
 | assets/style.css | 网站页面使用的 CSS |
 | assets/top-photo.png | 哔哩哔哩个人空间默认头图 |
-| assets/types.d.ts | 类型定义文件 |
-| assets/utils.ts | 所有 API 使用的功能文件，包括网站上页面的 “框架” |
-| assets/warning.png, assets/tribute.png | 警告图标 |
-| scripts/ | 本文件夹包括构建本项目所需文件 |
+| scripts/ | 本文件夹包含构建本项目所需文件 |
 | scripts/prepare.ts | 构建本项目时使用的脚本文件 |
+| utils/ | 本文件夹包含 API 使用的辅助文件 |
+| utils/constants.ts | 常量定义文件，如用户的权限，视频的分区、状态，番剧的类型 |
+| utils/types.d.ts | 类型定义文件 |
+| utils/utils.ts | 所有 API 使用的功能文件，包括网站上页面的 “框架” |
 | eslint.config.js | [ESLint](https://eslint.org/)（JavaScript 代码检查器）的配置文件 |
 | favicon.ico | 网站图标 |
 | LICENSE | MIT 许可证 |

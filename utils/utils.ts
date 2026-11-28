@@ -49,7 +49,10 @@ export const initialize = (req: Request, { acceptedResponseTypes, extraResponseT
   const startTime = performance.now(), requestId = req.headers.get('x-vercel-id') ?? crypto.randomUUID(),
         params = new URL(req.url).searchParams, accepts: ContentType[] = [], responseAttributes: string[] = [],
         defaultResponseTypes = new Map<ContentType, string[]>([
-          [0, ['JSON']], [1, ['HTML', 'PAGE']], [2, ['IMAGE', 'IMG', 'PICTURE', 'PIC']], [3, ['VIDEO']],
+          [0, ['JSON']],
+          [1, ['HTML', 'PAGE']],
+          [2, ['IMAGE', 'IMG', 'PICTURE', 'PIC']],
+          [3, ['VIDEO']],
         ]),
         requestedAccept = req.headers.get('accept')?.toUpperCase(),
         requestedSecFetchDest = req.headers.get('sec-fetch-dest')?.toUpperCase(), // 详见 https://fetch.spec.whatwg.org/#destination-table
@@ -128,9 +131,18 @@ export const initialize = (req: Request, { acceptedResponseTypes, extraResponseT
   }
 
   const session: Session = {
-    requestId, startTime, abortSignal: req.signal, timer: undefined, upstreamServerResponseInfo: [],
-    params, accepts, fetchDest,
-    responseHeaders: new Headers(), responseType, responseAttributes, isResponseTypeSpecified,
+    requestId,
+    startTime,
+    abortSignal: req.signal,
+    timer: undefined,
+    upstreamServerResponseInfo: [],
+    params,
+    accepts,
+    fetchDest,
+    responseHeaders: new Headers(),
+    responseType,
+    responseAttributes,
+    isResponseTypeSpecified,
   };
   if (resolve) { // API 超时处理
     session.timer = setTimeout(() => {
@@ -169,7 +181,7 @@ export const sendHTML = (session: Session, status: number, data: SendHTMLData): 
         <header>
           <div class="header">
             <div class="left"><a href="/api/">YumeHaru's Blog API</a> <span class="description">${data.desc ?? '一个简单的 API 页面'}</span></div>
-            <div class="right"><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/${systemEnv.VERCEL_GIT_REPO_OWNER}/${systemEnv.VERCEL_GIT_REPO_SLUG}/tree/${systemEnv.VERCEL_GIT_COMMIT_REF}/#readme">查看使用说明</a> <a href="https://www.yumeharu.top/">返回主站</a></div>
+            <div class="right"><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/${systemEnv.VERCEL_GIT_REPO_OWNER}/${systemEnv.VERCEL_GIT_REPO_SLUG}/tree/${systemEnv.VERCEL_GIT_COMMIT_REF}/#readme"><span class="icon-font icon-docs"></span> 查看使用说明</a> <a href="https://www.yumeharu.top/"><span class="icon-font icon-home"></span> 返回主站</a></div>
           </div>
         </header>
         <main>
@@ -187,7 +199,7 @@ export const sendHTML = (session: Session, status: number, data: SendHTMLData): 
       </body>
     </html>`.replace(/<br \/>[ \t\f\r\n]*(?=<\/)/g, '').replace(/[ \t\f\r\n]+/g, ' ').trim(), { status, headers: session.responseHeaders });
 };
-export const sendJSON = <T>(session: Session, status: number, data: InternalAPIResponse<T>): Response => { // 发送 JSON 数据到客户端
+export const sendJSON = <T> (session: Session, status: number, data: InternalAPIResponse<T>): Response => { // 发送 JSON 数据到客户端
   if (session.timer) {
     clearTimeout(session.timer);
     session.timer = undefined;
