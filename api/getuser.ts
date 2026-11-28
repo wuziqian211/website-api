@@ -205,25 +205,33 @@ export default {
           if (usersInfo.length) {
             const content = `
               <div class="grid user-list">
-                ${usersInfo.map(u => `
-                <div class="grid-item main-info image-background" id="user-${u.mid}" style="--background-image: url(${utils.toHTTPS(u.face)});">
-                  <div class="image-wrap">
-                    <img class="face" title="${utils.encodeHTML(u.name)}" src="${utils.toHTTPS(u.face)}" />
-                    ${u.official.type === 0 ? '<img class="face-icon icon-personal" alt title="UP 主认证" />' : u.official.type === 1 ? '<img class="face-icon icon-business" alt title="机构认证" />' : u.vip.status ? '<img class="face-icon icon-big-vip" alt title="大会员" />' : ''}
-                  </div>
-                  <div class="detail">
-                    <strong>${utils.encodeHTML(u.name)}</strong>
-                    <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/blackboard/help.html#/?qid=59e2cffdaa69465486497bb35a5ac295"><img class="level" alt="Lv${u.level}" title="${u.level} 级" src="/assets/level_${u.level}.svg" /></a>
-                    ${u.vip.status ? u.vip.label.use_img_label && (u.vip.label.img_label_uri_hans || u.vip.label.img_label_uri_hans_static) ? `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://account.bilibili.com/big"><img class="vip" alt="${utils.encodeHTML(u.vip.label.text)}" title="${utils.encodeHTML(u.vip.label.text)}（过期时间：${utils.getDate(+u.vip.due_date)}）" src="${utils.toHTTPS(u.vip.label.img_label_uri_hans || u.vip.label.img_label_uri_hans_static)}" /></a>` : `<a class="vip" target="_blank" rel="noopener external nofollow noreferrer" href="https://account.bilibili.com/big" style="${u.vip.label.bg_color ? `background: ${utils.encodeHTML(u.vip.label.bg_color)};` : ''}${u.vip.label.text_color ? `color: ${utils.encodeHTML(u.vip.label.text_color)};` : ''}">${utils.encodeHTML(u.vip.label.text)}</a>` : ''}
-                    <br />
-                    <span class="description">UID：${u.mid}</span>${u.silence ? ' <span class="notice"><img class="notice-icon" alt="⚠️" /> 该账号封禁中</span>' : ''}
-                    <br />
-                    ${[0, 1].includes(u.official.type) ? `<img class="official-icon icon-${u.official.type === 0 ? 'personal" alt="⚡" title="UP 主认证" /> <strong class="text-personal">bilibili UP 主' : 'business" alt="⚡" title="机构认证" /> <strong class="text-business">bilibili 机构'}认证${u.official.title ? '：' : ''}</strong>${utils.encodeHTML(u.official.title)}${u.official.desc ? `<span class="description">（${utils.encodeHTML(u.official.desc)}）</span>` : ''}<br />` : ''}
-                    <strong>用户权限等级：</strong>${ranks.has(u.rank) ? `${ranks.get(u.rank)}（${u.rank}）` : u.rank}<br />
-                    <span class="description">${utils.markText(u.sign)}</span>
-                  </div>
-                  <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${u.mid}"></a>
-                </div>`).join('')}
+                ${usersInfo.map(u => {
+                  const officialInfo = officialVerifyInfo.find(i => i.role === u.official.role),
+                        officialPrefixSuffix = officialInfo ? ` - ${utils.encodeHTML(officialInfo.title)}` : '';
+                  return `
+                    <div class="grid-item main-info image-background" id="user-${u.mid}" style="--background-image: url(${utils.toHTTPS(u.face)});">
+                      <div class="image-wrap${u.pendant.pid ? ' has-frame' : ''}">
+                        <img class="face" title="${utils.encodeHTML(u.name)}" src="${utils.toHTTPS(u.face)}" />
+                        ${u.pendant.pid ? `<img class="face-frame" alt title="${utils.encodeHTML(u.pendant.name)}" src="${utils.toHTTPS(u.pendant.image_enhance || u.pendant.image)}" />` : ''}
+                        ${u.face_nft ? `<img class="face-icon icon-face-nft${u.attestation.type || u.vip.status ? ' second' : ''}" alt title="数字藏品" />` : ''}
+                        ${u.attestation.type ? [1, 2].includes(u.attestation.type) ? `<img class="face-icon icon-personal" alt title="UP 主${u.attestation.type === 1 ? '专业' : ''}认证" />` : u.attestation.type === 3 ? '<img class="face-icon icon-business" alt title="机构认证" />' : `<img class="face-icon" alt title="${utils.encodeHTML(u.attestation.common_info.prefix)} src="${utils.toHTTPS(u.attestation.icon)}" /">` : u.vip.status ? '<img class="face-icon icon-big-vip" alt title="大会员" />' : ''}
+                      </div>
+                      <div class="detail">
+                        <strong>${utils.encodeHTML(u.name)}</strong>
+                        ${u.sex === '男' ? '<img class="sex" alt="♂️" title="男" src="/assets/male.png" />' : u.sex === '女' ? '<img class="sex" alt="♀️" title="女" src="/assets/female.png" />' : ''}
+                        <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/blackboard/help.html#/?qid=59e2cffdaa69465486497bb35a5ac295"><img class="level" alt="Lv${u.is_senior_member ? '6⚡' : u.level}" title="${u.is_senior_member ? '6 级（硬核会员）' : `${u.level} 级`}" src="/assets/level_${u.is_senior_member ? '6%2B' : u.level}.svg" /></a>
+                        ${u.vip.status ? u.vip.label.use_img_label && (u.vip.label.img_label_uri_hans || u.vip.label.img_label_uri_hans_static) ? `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://account.bilibili.com/big"><img class="vip" alt="${utils.encodeHTML(u.vip.label.text)}" title="${utils.encodeHTML(u.vip.label.text)}（过期时间：${utils.getDate(u.vip.due_date)}）" src="${utils.toHTTPS(u.vip.label.img_label_uri_hans || u.vip.label.img_label_uri_hans_static)}" /></a>` : `<a class="vip" target="_blank" rel="noopener external nofollow noreferrer" href="https://account.bilibili.com/big" style="${u.vip.label.bg_color ? `background: ${utils.encodeHTML(u.vip.label.bg_color)};` : ''}${u.vip.label.text_color ? `color: ${utils.encodeHTML(u.vip.label.text_color)};` : ''}">${utils.encodeHTML(u.vip.label.text)}</a>` : ''}
+                        ${u.nameplate.nid ? `<img class="pendant" alt="${utils.encodeHTML(u.nameplate.name)}" title="${utils.encodeHTML(u.nameplate.name)}（${utils.encodeHTML(u.nameplate.level)}，${utils.encodeHTML(u.nameplate.condition)}）" src="${utils.toHTTPS(u.nameplate.image)}" />` : ''}
+                        <br />
+                        <span class="description">UID：${u.mid}</span>${u.silence ? ' <span class="notice"><img class="notice-icon" alt="⚠️" /> 该账号封禁中</span>' : ''}
+                        <br />
+                        ${u.attestation.type ? `${[1, 2].includes(u.attestation.type) ? `<img class="official-icon icon-personal" alt="⚡" title="UP 主${u.attestation.type === 1 ? '专业' : ''}认证" /> <strong class="text-personal">bilibili UP 主${u.attestation.type === 1 ? '专业' : ''}认证` : u.attestation.type === 3 ? `<img class="official-icon icon-business" alt="⚡" title="机构认证" /> <strong class="text-business">bilibili 机构认证${officialPrefixSuffix}` : `<img class="official-icon" alt="⚡" title="${u.attestation.common_info.prefix} src="${utils.toHTTPS(u.attestation.icon)}" /"> <strong class="text-personal">${u.attestation.common_info.prefix}`}${u.attestation.common_info.title ? '：' : ''}</strong>${utils.encodeHTML(u.attestation.common_info.title)}${u.attestation.desc ? `<span class="description">（${utils.encodeHTML(u.attestation.desc)}）</span>` : ''}<br />` : ''}
+                        <strong>用户权限等级：</strong>${ranks.has(u.rank) ? `${ranks.get(u.rank)}（${u.rank}）` : u.rank}<br />
+                        <span class="description">${utils.markText(u.sign)}</span>
+                      </div>
+                      <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${u.mid}"></a>
+                    </div>`;
+                }).join('')}
               </div>`;
             sendHTML(200, { title: `${mids.length <= 3 ? `${usersInfo.map(u => u.name).join('、')} ` : `${mids.length} 个用户`}的信息`, imageBackground: '/assets/top-photo.png', content, mid: requestMid });
           } else {

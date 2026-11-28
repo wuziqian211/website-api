@@ -96,22 +96,12 @@ body.image-background {
   transition: background 0.5s 0.5s;
 }
 body.new-style {
-  background: radial-gradient(circle at 10% 30%, var(--highlight-color), transparent 20%),
-    radial-gradient(circle at 40% 70%, var(--highlight-color), transparent 60%),
-    radial-gradient(circle at 80% 35%, var(--highlight-color), transparent 40%),
-    radial-gradient(circle at 90% 90%, var(--highlight-color), transparent 30%),
+  background: radial-gradient(circle at 10% 30%, color-mix(in srgb, var(--highlight-color), transparent 70%), transparent 20%),
+    radial-gradient(circle at 40% 70%, color-mix(in srgb, var(--highlight-color), transparent 60%), transparent 60%),
+    radial-gradient(circle at 80% 35%, color-mix(in srgb, var(--highlight-color), transparent 40%), transparent 40%),
+    radial-gradient(circle at 90% 90%, color-mix(in srgb, var(--highlight-color), transparent 85%), transparent 30%),
     var(--background-color);
   background-attachment: fixed;
-}
-@supports (background: color-mix(in srgb, #000, transparent 50%)) {
-  body.new-style {
-    background: radial-gradient(circle at 10% 30%, color-mix(in srgb, var(--highlight-color), transparent 70%), transparent 20%),
-      radial-gradient(circle at 40% 70%, color-mix(in srgb, var(--highlight-color), transparent 60%), transparent 60%),
-      radial-gradient(circle at 80% 35%, color-mix(in srgb, var(--highlight-color), transparent 40%), transparent 40%),
-      radial-gradient(circle at 90% 90%, color-mix(in srgb, var(--highlight-color), transparent 85%), transparent 30%),
-      var(--background-color);
-    background-attachment: fixed;
-  }
 }
 header {
   background: var(--background-color);
@@ -228,7 +218,7 @@ div.main-info.image-background::before {
   background: var(--background-image) right/150px no-repeat;
   content: '';
   inset: 0;
-  mask: linear-gradient(90deg, transparent calc(100% - 150px), #000);
+  mask: linear-gradient(90deg, transparent calc(100% - 150px), #0009);
   position: absolute;
   z-index: 5;
 }

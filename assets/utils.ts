@@ -4,15 +4,19 @@ import type { BodyInit } from 'undici-types';
 declare const JSON: JSON_; // 含有 Stage 4 接口定义
 
 interface Component {
-  content: string; // 文本内容
-  url?: url; // 链接
+  /** 文本内容 */
+  content: string;
+  /** 链接 */
+  url?: url;
 }
+
 interface WbiKeys {
   mid: largeNumber;
   imgKey: string;
   subKey: string;
   updatedTimestamp: millisecondLevelTimestamp;
 }
+
 interface Session {
   readonly requestId: string;
   readonly startTime: millisecondLevelTimestamp;
@@ -27,6 +31,7 @@ interface Session {
   readonly responseAttributes: string[];
   readonly isResponseTypeSpecified: boolean;
 }
+
 type ContentType = 0/* JSON */ | 1/* HTML */ | 2/* 图片 */ | 3/* 视频 */;
 
 import util from 'node:util';
