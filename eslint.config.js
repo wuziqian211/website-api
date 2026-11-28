@@ -144,7 +144,6 @@ export default defineConfig([
       '@stylistic/function-call-spacing': 'error',
       '@stylistic/function-paren-newline': 'error',
       '@stylistic/implicit-arrow-linebreak': 'error',
-      '@stylistic/lines-around-comment': ['error', { afterHashbangComment: true, allowArrayEnd: true, allowArrayStart: true, allowBlockEnd: true, allowBlockStart: true, allowClassEnd: true, allowClassStart: true, allowEnumEnd: true, allowEnumStart: true, allowInterfaceEnd: true, allowInterfaceStart: true, allowModuleEnd: true, allowModuleStart: true, allowObjectEnd: true, allowObjectStart: true, allowTypeEnd: true, allowTypeStart: true, beforeLineComment: true }],
       '@stylistic/max-statements-per-line': ['error', { max: 2 }],
       '@stylistic/multiline-ternary': 'warn',
       '@stylistic/no-extra-semi': 'error',

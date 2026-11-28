@@ -1,4 +1,4 @@
-import type { numericString, InternalAPIResponse, SeeUploadResponse } from '../assets/types.d.ts';
+import type { numericString, InternalAPIResponse, SeeUploadResponse, InternalAPIImageUploadData } from '../assets/types.d.ts';
 import type { BodyInit } from 'undici-types';
 
 interface HashInfo {
@@ -17,7 +17,7 @@ export default {
           { params, responseHeaders, responseType, isResponseTypeSpecified } = session;
 
     try {
-      const sendJSON = (status: number, data: InternalAPIResponse<unknown>): void => resolve(utils.sendJSON(session, status, data)),
+      const sendJSON = <T>(status: number, data: InternalAPIResponse<T>): void => resolve(utils.sendJSON(session, status, data)),
             send = (status: number, data: BodyInit): void => resolve(utils.send(session, status, data));
 
       if (responseType === 1) {
@@ -56,7 +56,7 @@ export default {
                 if (resp.ok) {
                   const json = <SeeUploadResponse> await resp.json();
                   if (json.code === 200) {
-                    sendJSON(200, { code: 0, message: 'OK', data: { filename: json.data.filename, url: json.data.url, size: json.data.size, width: json.data.width, height: json.data.height } });
+                    sendJSON<InternalAPIImageUploadData>(200, { code: 0, message: 'OK', data: { filename: json.data.filename, url: json.data.url, size: json.data.size, width: json.data.width, height: json.data.height } });
                   } else {
                     sendJSON(400, { code: -400, message: `${json.code}: ${json.message}`, data: null, extInfo: { errType: 'upstreamServerInvalidRequest' } });
                   }

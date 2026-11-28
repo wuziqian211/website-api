@@ -178,7 +178,7 @@
 | :--: | :--: | ---- |
 | `url` | string | 请求的上游服务器 URL。 |
 | `method` | string | 请求方法，如 `GET`、`POST` 等。 |
-| `type` | string | 请求类型，值可以是 `json`、`image` 等。 |
+| `type` | string | 响应类型，值可以是 `json`、`image` 等。 |
 | `startTime` | number | 请求开始的时间戳（毫秒级）。 |
 | `endTime` | number | 请求结束的时间戳（毫秒级）。 |
 | `status` | number | 上游服务器回复的 HTTP 状态代码。 |

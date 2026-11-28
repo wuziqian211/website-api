@@ -182,7 +182,7 @@ export const sendHTML = (session: Session, status: number, data: SendHTMLData): 
       </body>
     </html>`.replace(/<br \/>[ \t\f\r\n]*(?=<\/)/g, '').replace(/[ \t\f\r\n]+/g, ' ').trim(), { status, headers: session.responseHeaders });
 };
-export const sendJSON = (session: Session, status: number, data: InternalAPIResponse<unknown>): Response => { // 发送 JSON 数据到客户端
+export const sendJSON = <T>(session: Session, status: number, data: InternalAPIResponse<T>): Response => { // 发送 JSON 数据到客户端
   if (session.timer) {
     clearTimeout(session.timer);
     session.timer = undefined;
@@ -430,12 +430,15 @@ export const callAPI = (session: Session, requestUrl: url, options?: Parameters<
   callback: async ({ method, url: requestedUrl, resp, respStartTime, respEndTime }) => {
     if (!resp.ok) { // 服务器返回了表示错误的 HTTP 状态码
       session.upstreamServerResponseInfo.push({ url: requestedUrl, method, type: 'json', startTime: respStartTime, endTime: respEndTime, status: resp.status, code: null, message: null });
-      throw new TypeError(`${method} ${requestedUrl} HTTP status: ${resp.status}`);
+      if (resp.status === 412) {
+        return { code: -412, message: '请求被拦截', data: null };
+      } else {
+        throw new TypeError(`${method} ${requestedUrl} HTTP status: ${resp.status}`);
+      }
     }
 
     const json = <{ code: number; message: string; [key: string]: unknown }> JSONParse(await resp.text());
     session.upstreamServerResponseInfo.push({ url: requestedUrl, method, type: 'json', startTime: respStartTime, endTime: respEndTime, status: resp.status, code: json.code, message: json.message });
-    if ([-351, -352, -401, -412, -509, -799].includes(json.code)) throw new TypeError(`${method} ${requestedUrl} Response code: ${json.code}`); // 请求被拦截
 
     return json;
   },

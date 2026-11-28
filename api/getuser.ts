@@ -4,7 +4,7 @@
  * 作者：晨叶梦春（https://www.yumeharu.top/）
  */
 
-import type { booleanNumber, numericString, SendHTMLData, InternalAPIResponse, APIResponse, UserCardData, UserInfoData, UserCardsData, UsersInfoItem, UsersInfoData, InternalAPIGetUserInfoData, InternalAPIGetUsersInfoData } from '../assets/types.d.ts';
+import type { booleanNumber, SendHTMLData, InternalAPIResponse, APIResponse, UserCardData, UserInfoData, UsersInfoItem, UsersInfoData, InternalAPIGetUserInfoData, InternalAPIGetUsersInfoData } from '../assets/types.d.ts';
 import type { BodyInit } from 'undici-types';
 
 import fs from 'node:fs';
@@ -29,7 +29,7 @@ export default {
           <div><label for="mid">请输入您想要获取信息的用户的 UID（最多 200 个，以逗号分隔）：</label></div>
           <div><input type="text" name="mid" id="mid" value="${utils.encodeHTML(data.mid ?? '')}" pattern="[,;_|\\/\\\\、，；\\s]*(?:(?!0+(?:[,;_|\\/\\\\、，；\\s]|$))\\d+[,;_|\\/\\\\、，；\\s]*)+" inputmode="numeric" autocomplete="off" spellcheck="false" /> <input type="submit" value="获取" /></div>
         </form>` })), // 发送 HTML 响应到客户端
-            sendJSON = (status: number, data: InternalAPIResponse<unknown>): void => resolve(utils.sendJSON(session, status, data)), // 发送 JSON 数据到客户端
+            sendJSON = <T>(status: number, data: InternalAPIResponse<T>): void => resolve(utils.sendJSON(session, status, data)), // 发送 JSON 数据到客户端
             send = (status: number, data: BodyInit): void => resolve(utils.send(session, status, data)); // 发送其他数据到客户端
 
       const requestMid = params.get('mid');
@@ -40,7 +40,7 @@ export default {
         const cjson = <APIResponse<UserCardData>> await utils.callAPI(session, 'https://api.bilibili.com/x/web-interface/card', { params: { mid, photo: true }, withCookie: true });
         if (cjson.code === 0) {
           const cardData = cjson.data, { card } = cardData;
-          json = { code: 0, message: 'OK', data: { mid, name: '', approve: false, sex: '', face: '', face_nft: 0, face_nft_type: 0, sign: '', description: '', rank: 10000, DisplayRank: '10000', level: null, jointime: 0, regtime: 0, spacesta: 0, place: '', moral: 0, silence: 0, control: 0, coins: 0, article: 0, attentions: [], fans: null, friend: null, attention: null, following: null, follower: null, level_info: { next_exp: 0, current_level: 0, current_min: 0, current_exp: 0 }, fans_badge: false, fans_medal: { show: false, wear: false, medal: null, detail: null }, official: { role: 0, title: '', desc: '', type: -1 }, official_verify: { type: -1, desc: '' }, vip: { type: 0, status: 0, due_date: 0, vip_pay_type: 0, theme_type: 0, label: { path: '', text: '', label_theme: '', text_color: '', bg_style: 0, bg_color: '', border_color: '', use_img_label: true, img_label_uri_hans: '', img_label_uri_hant: '', img_label_uri_hans_static: '', img_label_uri_hant_static: '', label_id: 0, label_goto: null }, avatar_subscript: 0, nickname_color: '', role: 0, avatar_subscript_url: '', tv_vip_status: 0, tv_vip_pay_type: 0, tv_due_date: 0, avatar_icon: { icon_resource: {} }, ott_info: { vip_type: 0, pay_type: 0, pay_channel_id: '', status: 0, overdue_time: 0 }, super_vip: { is_super_vip: false } }, pendant: { pid: 0, name: '', image: '', expire: 0, image_enhance: '', image_enhance_frame: '', n_pid: 0 }, nameplate: { nid: 0, name: '', image: '', image_small: '', level: '', condition: '' }, user_honour_info: { mid: 0, colour: null, tags: [], is_latest_100honour: 0 }, is_followed: false, top_photo: '', sys_notice: {}, live_room: null, birthday: '', school: { name: '' }, profession: { name: '', department: '', title: '', is_show: 0 }, tags: null, series: { user_upgrade_status: 3, show_upgrade_window: false }, is_senior_member: 0, mcn_info: null, gaia_res_type: 0, gaia_data: null, is_risk: false, elec: { show_info: { show: false, state: -1, title: '', icon: '', jump_url: `?oid=${mid}`, total: 0, list: null, upower_count_show: true, long_title: '', jump_url_web: '' } }, contract: { is_display: false, is_follow_display: false }, certificate_show: false, name_render: null, top_photo_v2: { sid: 0, l_img: '', l_200h_img: '' }, theme: null, attestation: { type: 0, common_info: { title: '', prefix: '', prefix_title: '' }, splice_info: { title: '' }, icon: '', desc: '' } } }; // 初始化回复的 JSON 的数据结构
+          json = { code: 0, message: 'OK', data: { mid, name: '', approve: false, sex: '', face: '', face_nft: 0, face_nft_type: 0, sign: '', description: '', rank: 10000, DisplayRank: '10000', level: null, jointime: 0, regtime: 0, spacesta: 0, place: '', moral: 0, silence: 0, control: 0, coins: 0, article: 0, attentions: [], fans: null, friend: null, attention: null, following: null, follower: null, level_info: { next_exp: 0, current_level: 0, current_min: 0, current_exp: 0 }, fans_badge: false, fans_medal: { show: false, wear: false, medal: null, detail: null }, official: { role: 0, title: '', desc: '', type: -1 }, official_verify: { type: -1, desc: '' }, vip: { type: 0, status: 0, due_date: 0, vip_pay_type: 0, theme_type: 0, label: { path: '', text: '', label_theme: '', text_color: '', bg_style: 0, bg_color: '', border_color: '', use_img_label: true, img_label_uri_hans: '', img_label_uri_hant: '', img_label_uri_hans_static: '', img_label_uri_hant_static: '', label_id: 0, label_goto: null, img_label_uri_i18n: '', img_label_uri_i18n_static: '', label_type: 0 }, avatar_subscript: 0, nickname_color: '', role: 0, avatar_subscript_url: '', tv_vip_status: 0, tv_vip_pay_type: 0, tv_due_date: 0, avatar_icon: { icon_resource: {} }, ott_info: { vip_type: 0, pay_type: 0, pay_channel_id: '', status: 0, overdue_time: 0 }, super_vip: { is_super_vip: false } }, pendant: { pid: 0, name: '', image: '', expire: 0, image_enhance: '', image_enhance_frame: '', n_pid: 0 }, nameplate: { nid: 0, name: '', image: '', image_small: '', level: '', condition: '' }, user_honour_info: { mid: 0, colour: null, tags: [], is_latest_100honour: 0 }, is_followed: false, top_photo: '', sys_notice: {}, live_room: null, birthday: '', school: { name: '' }, profession: { name: '', department: '', title: '', is_show: 0 }, tags: null, series: { user_upgrade_status: 3, show_upgrade_window: false }, is_senior_member: 0, mcn_info: null, gaia_res_type: 0, gaia_data: null, is_risk: false, elec: { show_info: { show: false, state: -1, title: '', icon: '', jump_url: `?oid=${mid}`, total: 0, list: null, upower_count_show: true, long_title: '', jump_url_web: '' } }, contract: { is_display: false, is_follow_display: false }, certificate_show: false, name_render: null, top_photo_v2: { sid: 0, l_img: '', l_200h_img: '' }, theme: null, attestation: { type: 0, common_info: { title: '', prefix: '', prefix_title: '' }, splice_info: { title: '' }, icon: '', desc: '' } } }; // 初始化回复的 JSON 的数据结构
 
           const officialInfo = officialVerifyInfo.find(i => i.role === card.Official.role),
                 officialPrefix = card.Official.type === 0 ? 'bilibili UP主认证' : card.Official.type === 1 ? `bilibili机构认证${officialInfo ? `-${officialInfo.title}` : ''}` : '';
@@ -192,28 +192,20 @@ export default {
           return promise;
         }
 
-        const restUsers = [...mids], data: InternalAPIGetUsersInfoData = {},
-              cjsonList: Promise<APIResponse<UserCardsData>>[] = [],
-              ujsonList: Promise<APIResponse<UsersInfoData>>[] = [],
+        const restUsers = [...mids], ujsonList: Promise<APIResponse<UsersInfoData>>[] = [],
               usersInfo: UsersInfoItem[] = [];
         while (restUsers.length) {
-          cjsonList.push(<Promise<APIResponse<UserCardsData>>> utils.callAPI(session, 'https://api.bilibili.com/x/polymer/pc-electron/v1/user/cards', { params: { uids: restUsers.slice(0, 50).join(',') }, withCookie: true }));
-          ujsonList.push(<Promise<APIResponse<UsersInfoData>>> utils.callAPI(session, 'https://api.vc.bilibili.com/account/v1/user/cards', { params: { uids: restUsers.splice(0, 50).join(',') }, withCookie: true }));
-        }
-        for await (const cjson of cjsonList) {
-          if (cjson.code === 0) Object.assign(data, cjson.data);
+          ujsonList.push(<Promise<APIResponse<UsersInfoData>>> utils.callAPI(session, 'https://api.vc.bilibili.com/x/im/user_infos', { params: { uids: restUsers.splice(0, 50).join(',') }, withCookie: true }));
         }
         for await (const ujson of ujsonList) {
-          if (ujson.code === 0) usersInfo.push(...ujson.data);
+          if (ujson.code === 0) usersInfo.push(...Object.values(ujson.data));
         }
-        usersInfo.filter(i => i.mid.toString() in data)
-          .forEach(i => Object.assign(data[<numericString> i.mid.toString()], { sign: i.sign, rank: i.rank, level: i.level, silence: i.silence }));
 
         if (responseType === 1) { // 回复 HTML
-          if (Object.keys(data).length) {
+          if (usersInfo.length) {
             const content = `
               <div class="grid user-list">
-                ${Object.values(data).map(u => `
+                ${usersInfo.map(u => `
                 <div class="grid-item main-info image-background" id="user-${u.mid}" style="--background-image: url(${utils.toHTTPS(u.face)});">
                   <div class="image-wrap">
                     <img class="face" title="${utils.encodeHTML(u.name)}" src="${utils.toHTTPS(u.face)}" />
@@ -221,25 +213,25 @@ export default {
                   </div>
                   <div class="detail">
                     <strong>${utils.encodeHTML(u.name)}</strong>
-                    ${'level' in u ? `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/blackboard/help.html#/?qid=59e2cffdaa69465486497bb35a5ac295"><img class="level" alt="Lv${u.level}" title="${u.level} 级" src="/assets/level_${u.level}.svg" /></a>` : ''}
+                    <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/blackboard/help.html#/?qid=59e2cffdaa69465486497bb35a5ac295"><img class="level" alt="Lv${u.level}" title="${u.level} 级" src="/assets/level_${u.level}.svg" /></a>
                     ${u.vip.status ? u.vip.label.use_img_label && (u.vip.label.img_label_uri_hans || u.vip.label.img_label_uri_hans_static) ? `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://account.bilibili.com/big"><img class="vip" alt="${utils.encodeHTML(u.vip.label.text)}" title="${utils.encodeHTML(u.vip.label.text)}（过期时间：${utils.getDate(+u.vip.due_date)}）" src="${utils.toHTTPS(u.vip.label.img_label_uri_hans || u.vip.label.img_label_uri_hans_static)}" /></a>` : `<a class="vip" target="_blank" rel="noopener external nofollow noreferrer" href="https://account.bilibili.com/big" style="${u.vip.label.bg_color ? `background: ${utils.encodeHTML(u.vip.label.bg_color)};` : ''}${u.vip.label.text_color ? `color: ${utils.encodeHTML(u.vip.label.text_color)};` : ''}">${utils.encodeHTML(u.vip.label.text)}</a>` : ''}
                     <br />
                     <span class="description">UID：${u.mid}</span>${u.silence ? ' <span class="notice"><img class="notice-icon" alt="⚠️" /> 该账号封禁中</span>' : ''}
                     <br />
                     ${[0, 1].includes(u.official.type) ? `<img class="official-icon icon-${u.official.type === 0 ? 'personal" alt="⚡" title="UP 主认证" /> <strong class="text-personal">bilibili UP 主' : 'business" alt="⚡" title="机构认证" /> <strong class="text-business">bilibili 机构'}认证${u.official.title ? '：' : ''}</strong>${utils.encodeHTML(u.official.title)}${u.official.desc ? `<span class="description">（${utils.encodeHTML(u.official.desc)}）</span>` : ''}<br />` : ''}
-                    ${'rank' in u ? `<strong>用户权限等级：</strong>${ranks.has(u.rank) ? `${ranks.get(u.rank)}（${u.rank}）` : u.rank}<br />` : ''}
-                    ${'sign' in u ? `<span class="description">${utils.markText(u.sign)}</span>` : ''}
+                    <strong>用户权限等级：</strong>${ranks.has(u.rank) ? `${ranks.get(u.rank)}（${u.rank}）` : u.rank}<br />
+                    <span class="description">${utils.markText(u.sign)}</span>
                   </div>
                   <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${u.mid}"></a>
                 </div>`).join('')}
               </div>`;
-            sendHTML(200, { title: `${mids.length <= 3 ? `${Object.values(data).map(u => u.name).join('、')} ` : `${mids.length} 个用户`}的信息`, imageBackground: '/assets/top-photo.png', content, mid: requestMid });
+            sendHTML(200, { title: `${mids.length <= 3 ? `${usersInfo.map(u => u.name).join('、')} ` : `${mids.length} 个用户`}的信息`, imageBackground: '/assets/top-photo.png', content, mid: requestMid });
           } else {
             sendHTML(400, { title: '获取用户信息失败', newStyle: true, content: '获取用户信息失败，请稍后重试 awa', mid: requestMid });
           }
         } else { // 回复 JSON（目前暂时无法回复图片数据）
-          if (Object.keys(data).length) {
-            sendJSON(200, { code: 0, message: 'OK', data });
+          if (usersInfo.length) {
+            sendJSON<InternalAPIGetUsersInfoData>(200, { code: 0, message: 'OK', data: Object.fromEntries(usersInfo.map(u => [u.mid, u])) });
           } else {
             sendJSON(400, { code: -400, message: '请求错误', data: null, extInfo: { errType: 'upstreamServerNoData' } });
           }

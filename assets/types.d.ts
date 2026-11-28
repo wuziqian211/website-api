@@ -1,53 +1,109 @@
 // 类型定义
 // 1. 通用类型
-export type booleanNumber = 0 | 1; // 用数字表示的逻辑值
-export type numericString = `${number}`; // 仅含有纯数字的字符串
-export type largeNumber = bigint | number; // 可能超出 JS 安全整数范围的数字
+/** 用数字表示的逻辑值 */
+export type booleanNumber = 0 | 1;
+
+/** 仅含有纯数字的字符串 */
+export type numericString = `${number}`;
+
+/** 可能超出 JS 安全整数范围的数字 */
+export type largeNumber = bigint | number;
+
+/** 网页链接 */
 export type url = string;
-export type secondLevelTimestamp = number; // 秒级时间戳
-export type millisecondLevelTimestamp = number; // 毫秒级时间戳
-export type microsecondLevelTimestamp = number; // 微秒级时间戳
-export type hexColor = `#${string}`; // 十六进制颜色代码
+
+/** 秒级时间戳 */
+export type secondLevelTimestamp = number;
+
+/** 毫秒级时间戳 */
+export type millisecondLevelTimestamp = number;
+
+/** 微秒级时间戳 */
+export type microsecondLevelTimestamp = number;
+
+/** 十六进制颜色代码 */
+export type hexColor = `#${string}`;
+
+/** 回复 HTML 时的数据 */
 export interface SendHTMLData {
-  title: string; // 页面标题
-  appleTouchIcon?: url; // 页面图标链接
-  newStyle?: boolean; // 是否使用新样式
-  imageBackground?: url; // 图片背景链接
-  desc?: string; // 页面描述
-  body: string; // 页面主体内容
+  /** 页面标题 */
+  title: string;
+  /** 页面图标链接 */
+  appleTouchIcon?: url;
+  /** 是否使用新样式 */
+  newStyle?: boolean;
+  /** 图片背景链接 */
+  imageBackground?: url;
+  /** 页面描述 */
+  desc?: string;
+  /** 页面主体内容 */
+  body: string;
 }
-export type ResponseInfo = { // 上游服务器返回的信息
+
+/** 上游服务器返回的信息 */
+export type ResponseInfo = {
+  /** 请求的上游服务器 URL */
   url: url;
+  /** 请求方法 */
   method: string;
+  /** 响应类型 */
   type: 'json';
+  /** 请求开始的时间戳 */
   startTime: millisecondLevelTimestamp;
+  /** 请求结束的时间戳 */
   endTime: millisecondLevelTimestamp;
+  /** HTTP 状态码 */
   status: number;
+  /** 返回值 */
   code: number | null;
+  /** 错误信息 */
   message: string | null;
 } | {
+  /** 请求的上游服务器 URL */
   url: url;
+  /** 请求方法 */
   method: string;
+  /** 响应类型 */
   type: string | null;
+  /** 请求开始的时间戳 */
   startTime: millisecondLevelTimestamp;
+  /** 请求结束的时间戳 */
   endTime: millisecondLevelTimestamp;
+  /** HTTP 状态码 */
   status: number;
 };
-export interface InternalAPIResponse<T> { // 内部 API 返回的 JSON 数据结构
+
+/** 内部 API 返回的 JSON 数据结构 */
+export interface InternalAPIResponse<T> {
+  /** 返回值 */
   code: number;
+  /** 错误信息 */
   message: string;
+  /** 回复数据本体 */
   data: T;
+  /** 扩展信息 */
   extInfo?: {
+    /** 错误类型 */
     errType?: string;
+    /** 上游服务器返回的信息 */
     upstreamServerResponseInfo?: upstreamServerResponseInfo[];
+    /** 调用 API 所耗时间 */
     apiExecTime?: number;
+    /** 请求的 ID */
+    requestId?: string;
+    /** 其他字段 */
     [key: string]: unknown;
   };
 }
-export interface APIResponse<T> { // B 站 API 返回的 JSON 数据结构
+
+/** B 站 API 返回的 JSON 数据结构 */
+export interface APIResponse<T> {
+  /** 返回值 */
   code: number;
+  /** 错误信息 */
   message: string;
   ttl: number;
+  /** 信息本体 */
   data: T;
 }
 
@@ -92,14 +148,31 @@ export interface JSON_ extends JSON {
 }
 
 // 2. 用户信息相关
+/** 性别 */
 type sex = '男' | '女' | '保密';
+
+/** 认证类型 */
 type officialType = -1/* 无认证 */ | 0/* UP 主认证 */ | 1/* 机构认证 */;
+
+/** 认证角色 */
 type officialRole = 0/* 无 */ | 1/* 知名 UP 主 */ | 2/* 身份认证（大 V 达人） */ | 3/* 企业 */ | 4/* 组织 */ | 5/* 媒体 */ | 6/* 政府 */ | 7/* 专业（领域）认证 */ | 8/* 职业资质信息认证 */ | 9/* 社会知名人士 */;
+
+/** 大会员类型 */
 type VIPType = 0/* 无大会员 */ | 1/* 年度以下大会员 */ | 2/* 年度及以上大会员 */;
+
+/** 大会员角色 */
 type VIPRole = 0/* 无 */ | 1/* 月度 */ | 3/* 年度 */ | 7/* 十年 */ | 15/* 百年 */;
+
+/** 等级 */
 type level = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+
+/** 下一等级对应经验值 */
 type levelNextExp = 1 | 200 | 1500 | 4500 | 10800 | 28800 | -1;
+
+/** 当前等级对应经验值 */
 type levelCurrentMin = 0 | 1 | 200 | 1500 | 4500 | 10800 | 28800;
+
+/** 头像框信息 */
 interface PendantInfo {
   pid: number;
   name: string;
@@ -109,6 +182,8 @@ interface PendantInfo {
   image_enhance_frame: url;
   n_pid: number;
 }
+
+/** 勋章信息 */
 interface NameplateInfo {
   nid: number;
   name: string;
@@ -117,51 +192,91 @@ interface NameplateInfo {
   level: string;
   condition: string;
 }
+
+/** 认证信息 */
 interface OfficialVerifyInfo {
+  /** 认证类型 */
   role: officialRole;
+  /** 认证信息 */
   title: string;
+  /** 认证备注 */
   desc: string;
+  /** 是否认证 */
   type: officialType;
 }
+
+/** 大会员信息 */
 interface VIPInfo {
+  /** 会员类型 */
   type: VIPType;
+  /** 会员状态 */
   status: booleanNumber;
+  /** 会员过期时间 */
   due_date: millisecondLevelTimestamp;
+  /** 支付类型 */
   vip_pay_type: 0 | 1;
   theme_type: 0;
+  /** 会员标签 */
   label: {
     path: url;
+    /** 会员类型文案 */
     text: string;
+    /** 会员标签 */
     label_theme: string;
+    /** 会员标签文字颜色 */
     text_color: '' | hexColor;
     bg_style: 0 | 1;
+    /** 会员标签背景颜色 */
     bg_color: '' | hexColor;
+    /** 会员标签边框颜色 */
     border_color: '' | hexColor;
     use_img_label: true;
     img_label_uri_hans: url;
     img_label_uri_hant: url;
+    /** 大会员牌子图片（简体版） */
     img_label_uri_hans_static: url;
+    /** 大会员牌子图片（繁体版） */
     img_label_uri_hant_static: url;
     label_id: number;
     label_goto: null | { mobile: url; pc_web: url };
+    img_label_uri_i18n: url;
+    img_label_uri_i18n_static: url;
+    label_type: number;
   };
+  /** 是否显示会员图标 */
   avatar_subscript: 0 | 1 | 2;
+  /** 会员昵称颜色 */
   nickname_color: '' | hexColor;
+  /** 大会员类型 */
   role: VIPRole;
+  /** 大会员角标地址 */
   avatar_subscript_url: url;
+  /** 电视大会员状态 */
   tv_vip_status: booleanNumber;
+  /** 电视大会员支付类型 */
   tv_vip_pay_type: 0 | 1;
+  /** 电视大会员过期时间 */
   tv_due_date: secondLevelTimestamp;
+  /** 大会员角标信息 */
   avatar_icon: { icon_type?: number; icon_resource: {} };
   ott_info: { vip_type: number; pay_type: number; pay_channel_id: string; status: number; overdue_time: secondLevelTimestamp };
   super_vip: { is_super_vip: boolean };
 }
+
 interface NameRenderInfo {
   colors_info: { color: { color_day: '' | hexColor; color_night: '' | hexColor }[]; color_ids: numericString[] };
   render_scheme: 'Default' | 'Colorful';
 }
 
-// a. 用户名片数据（https://api.bilibili.com/x/web-interface/card）
+interface AttestationInfo {
+  type: 0/* 无认证 */ | 1/* 专业认证 */ | 2/* UP 主认证 */ | 3/* 机构认证 */;
+  common_info: { title: string; prefix: string; prefix_title: string };
+  splice_info: { title: string };
+  icon: url;
+  desc: string;
+}
+
+/** a. 用户名片数据（https://api.bilibili.com/x/web-interface/card） */
 export interface UserCardData {
   card: {
     mid: numericString;
@@ -201,7 +316,7 @@ export interface UserCardData {
   like_num: number;
 }
 
-// b. 用户信息数据（https://api.bilibili.com/x/space/wbi/acc/info）
+/** b. 用户信息数据（https://api.bilibili.com/x/space/wbi/acc/info） */
 export interface UserInfoData {
   mid: largeNumber;
   name: string;
@@ -294,62 +409,55 @@ export interface UserInfoData {
   name_render: null | NameRenderInfo;
   top_photo_v2: { sid: number; l_img: url; l_200h_img: url };
   theme: null;
-  attestation: {
-    type: 0/* 无认证 */ | 1/* 专业认证 */ | 2/* UP 主认证 */ | 3/* 机构认证 */;
-    common_info: { title: string; prefix: string; prefix_title: string };
-    splice_info: { title: string };
-    icon: url;
-    desc: string;
-  };
+  attestation: AttestationInfo;
 }
 
-// c. 多用户信息数据（https://api.bilibili.com/x/polymer/pc-electron/v1/user/cards）
-interface UserCardsItem {
-  mid: numericString;
-  face: url;
-  name: string;
-  official: { desc: string; role: officialRole; title: string; type: officialType };
-  vip: {
-    avatar_subscript: 0 | 1 | 2;
-    avatar_subscript_url: url;
-    due_date: numericString;
-    nickname_color: '' | hexColor;
-    role: `${VIPRole}`;
-    status: booleanNumber;
-    theme_type: 0;
-    type: VIPType;
-    label: {
-      bg_color: '' | hexColor;
-      bg_style: 0 | 1;
-      border_color: '' | hexColor;
-      img_label_uri_hans: url;
-      img_label_uri_hans_static: url;
-      img_label_uri_hant: url;
-      img_label_uri_hant_static: url;
-      label_theme: string;
-      path: url;
-      text: string;
-      text_color: '' | hexColor;
-      use_img_label: true;
-    };
-  };
-  name_render: null | NameRenderInfo;
-}
-export type UserCardsData = Record<numericString, UserCardsItem>;
-
-// d. 多用户信息数据（https://api.vc.bilibili.com/account/v1/user/cards）
+/** c. 多用户信息数据（https://api.vc.bilibili.com/x/im/user_infos） */
 export interface UsersInfoItem {
+  /** mid */
   mid: largeNumber;
+  /** 昵称 */
   name: string;
+  /** 性别 */
+  sex: sex;
+  /** 头像 */
   face: url;
+  /** 个性签名 */
   sign: string;
+  /** 用户权限等级 */
   rank: number;
+  /** 等级 */
   level: level;
+  /** 封禁状态 */
   silence: booleanNumber;
+  /** 大会员信息 */
+  vip: VIPInfo;
+  pendant: PendantInfo;
+  nameplate: NameplateInfo;
+  /** 认证信息 */
+  official: OfficialVerifyInfo;
+  birthday: 0;
+  is_fake_account: booleanNumber;
+  /** 是否已注销 */
+  is_deleted: booleanNumber;
+  in_reg_audit: booleanNumber;
+  /** 是否为数字藏品头像 */
+  face_nft: booleanNumber;
+  face_nft_new: booleanNumber;
+  /** 是否为硬核会员 */
+  is_senior_member: booleanNumber;
+  digital_id: string;
+  digital_type: number;
+  attestation: AttestationInfo;
+  expert_info: { title: string; state: number; type: number; desc: string };
+  honours: { mid: 0; colour: { dark: '' | hexColor; normal: '' | hexColor }; tags: null; is_latest_100honour: 0 };
+  name_render: null | NameRenderInfo;
+  handle: string;
+  json_ava: Record<string, unknown>; // 待补充
 }
 export type UsersInfoData = UsersInfoItem[];
 
-// e. “获取哔哩哔哩用户信息” 接口回应的单用户数据（/api/getuser）
+/** d. “获取哔哩哔哩用户信息” 接口回应的单用户数据（/api/getuser） */
 export interface InternalAPIGetUserInfoData {
   mid: largeNumber;
   name: string;
@@ -411,23 +519,24 @@ export interface InternalAPIGetUserInfoData {
   Official?: undefined;
 }
 
-// f. “获取哔哩哔哩用户信息” 接口回应的多用户数据（/api/getuser）
-interface InternalAPIUsersInfoItem extends UserCardsItem {
-  sign?: string;
-  rank?: number;
-  level?: level;
-  silence?: booleanNumber;
-}
-export type InternalAPIGetUsersInfoData = Record<numericString, InternalAPIUsersInfoItem>;
+/** e. “获取哔哩哔哩用户信息” 接口回应的多用户数据（/api/getuser） */
+export type InternalAPIGetUsersInfoData = Record<numericString, UsersInfoItem>;
 
 // 3. 视频信息相关
+/** 视频清晰度 */
 export type quality = 6/* 240P */ | 16/* 360P */ | 32/* 480P */ | 64/* 720P */ | 74/* 720P60 */ | 80/* 1080P */ | 100/* 智能修复 */ | 112/* 1080P+ */ | 116/* 1080P60 */ | 120/* 4K */ | 125/* HDR */ | 126/* 杜比视界 */ | 127/* 8K */ | 129/* HDR Vivid */;
+
+/** 视频版权类型 */
 type copyright = 1/* 自制 */ | 2/* 转载 */ | 3/* 未选择视频类型或违规投自制 */;
-interface Dimension { // 视频分辨率信息
+
+/** 视频分辨率信息 */
+interface Dimension {
   width: number;
   height: number;
   rotate: booleanNumber;
 }
+
+/** 分页信息 */
 type PageInfo = {
   cid: largeNumber;
   page: number;
@@ -452,7 +561,7 @@ type PageInfo = {
   ctime?: secondLevelTimestamp;
 };
 
-// a. 历史记录数据（https://api.bilibili.com/x/v2/history）
+/** a. 历史记录数据（https://api.bilibili.com/x/v2/history） */
 interface HistoryItem { // 此处仅定义视频信息数据结构
   aid: largeNumber;
   videos: number;
@@ -529,7 +638,7 @@ interface HistoryItem { // 此处仅定义视频信息数据结构
 }
 export type HistoryData = HistoryItem[];
 
-// b. 视频信息数据（https://api.bilibili.com/x/web-interface/wbi/view）
+/** b. 视频信息数据（https://api.bilibili.com/x/web-interface/wbi/view） */
 export interface VideoInfoData {
   bvid: string;
   aid: largeNumber;
@@ -723,7 +832,7 @@ export interface VideoInfoData {
   is_view_self: boolean;
 }
 
-// c. 视频播放地址数据（https://api.bilibili.com/x/player/wbi/playurl）
+/** c. 视频播放地址数据（https://api.bilibili.com/x/player/wbi/playurl） */
 export interface VideoPlayUrlData {
   from: 'local';
   result: 'suee';
@@ -767,7 +876,7 @@ export interface VideoPlayUrlData {
   auto_qn_resp: { dyeid: string };
 }
 
-// d. “获取哔哩哔哩视频 / 剧集 / 番剧信息” 接口回应数据（/api/getvideo）
+/** d. “获取哔哩哔哩视频 / 剧集 / 番剧信息” 接口回应数据（/api/getvideo） */
 export interface InternalAPIGetVideoInfoData {
   bvid: string;
   aid: largeNumber;
@@ -867,19 +976,27 @@ export interface InternalAPIGetVideoInfoData {
 // 4. 番剧信息相关
 type mediaType = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 type mediaTypeName = '番剧' | '电影' | '纪录片' | '国创' | '电视剧' | '漫画' | '综艺';
-export interface BangumiAPIResponse<T> { // B 站番剧 API 返回的 JSON 数据结构
+
+/** B 站番剧 API 返回的 JSON 数据结构 */
+export interface BangumiAPIResponse<T> {
+  /** 返回值 */
   code: number;
+  /** 错误信息 */
   message: string;
+  /** 信息本体 */
   result?: T;
 }
+
 interface AreaInfo {
   id: number;
   name: string;
 }
+
 interface RatingInfo {
   count: number;
   score: number;
 }
+
 interface EpisodeInfo {
   aid: largeNumber;
   archive_attr?: number;
@@ -925,6 +1042,7 @@ interface EpisodeInfo {
   title: string;
   vid?: '';
 }
+
 interface SeasonInfo {
   badge: string;
   badge_info: { bg_color: '' | hexColor; bg_color_night: '' | hexColor; text: string };
@@ -941,6 +1059,7 @@ interface SeasonInfo {
   season_type: number;
   stat: { favorites: number; series_follow: number; views: number; vt: 0 };
 }
+
 interface SectionInfo {
   attr: number;
   episode_id: 0;
@@ -953,7 +1072,7 @@ interface SectionInfo {
   type2: 0;
 }
 
-// a. 剧集信息数据（https://api.bilibili.com/pgc/review/user）
+/** a. 剧集信息数据（https://api.bilibili.com/pgc/review/user） */
 export interface BangumiMediaData {
   media: {
     areas: AreaInfo[];
@@ -971,7 +1090,7 @@ export interface BangumiMediaData {
   review?: { is_coin: booleanNumber; is_open: booleanNumber }; // 仅登录时存在此项
 }
 
-// b. 番剧信息数据（https://api.bilibili.com/pgc/view/web/season）
+/** b. 番剧信息数据（https://api.bilibili.com/pgc/view/web/season） */
 export interface BangumiSeasonData {
   activity: { head_bg_url: ''; id: number; title: string };
   actors: string;
@@ -1092,7 +1211,7 @@ export interface BangumiSeasonData {
   };
 }
 
-// c. 番剧播放地址数据（https://api.bilibili.com/pgc/player/web/playurl）
+/** c. 番剧播放地址数据（https://api.bilibili.com/pgc/player/web/playurl） */
 export interface BangumiPlayUrlData {
   accept_format: string;
   code: 0;
@@ -1147,67 +1266,64 @@ export interface BangumiPlayUrlData {
 }
 
 // 5. 其他
-// a. 图床接口的回应（https://s.ee/api/v1/file/upload）
+/** a. 图床接口的回应（https://s.ee/api/v1/file/upload） */
 export interface SeeUploadResponse {
   /** Response status code (200 indicates success) */
   code: number;
-
   /** File upload response */
   data: {
     /** Unique identifier for this file */
     file_id: number;
-
     /** Image width in pixels (for image files only) */
     width: number;
-
     /** Image height in pixels (for image files only) */
     height: number;
-
     /** Original filename as uploaded */
     filename: string;
-
     /** Filename in storage */
     storename: string;
-
     /** File size in bytes */
     size: number;
-
     /** Storage path of the file */
     path: string;
-
     /** Delete key required to remove this file */
     hash: string;
-
     /** Direct URL to access/download this file */
     url: url;
-
     /** URL to delete this file */
     delete: url;
-
     /** Web page URL where this file can be viewed */
     page: url;
-
     /** Upload status code (1 = success) */
     upload_status: number;
-
     mine_type: string;
-
     /** File upload timestamp (for upload history only) */
     created_at: number;
-
     thumb_url: url;
   };
-
   /** Human-readable status message */
   message: string;
-
   success: boolean;
 }
 
-// b. 导航栏数据（https://api.bilibili.com/x/web-interface/nav）
+/** b. 导航栏数据（https://api.bilibili.com/x/web-interface/nav） */
 export interface NavData { // 此处仅定义部分必要字段
   isLogin: true;
   mid: largeNumber;
   wbi_img: { img_url: url; sub_url: url };
   [key: string]: unknown;
+}
+
+/** c. 图片上传接口回应数据（/api/modules?id=upload） */
+export interface InternalAPIImageUploadData {
+  /** 图片名称 */
+  filename: string;
+  /** 图片链接 */
+  url: string;
+  /** 图片大小 */
+  size: number;
+  /** 图片宽度 */
+  width: number;
+  /** 图片高度 */
+  height: number;
 }
