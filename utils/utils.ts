@@ -145,10 +145,13 @@ export const initialize = (req: Request, { acceptedResponseTypes, extraResponseT
     isResponseTypeSpecified,
   };
   if (resolve) { // API 超时处理
-    session.timer = setTimeout(() => {
-      session.timer = undefined;
-      resolve(send504(session));
-    }, 30000);
+    session.timer = setTimeout(
+      () => {
+        session.timer = undefined;
+        resolve(send504(session));
+      },
+      30000,
+    );
   }
 
   return session;
@@ -163,7 +166,8 @@ export const sendHTML = (session: Session, status: number, data: SendHTMLData): 
   session.responseHeaders.set('Content-Type', 'text/html; charset=utf-8');
   session.responseHeaders.set('Vary', 'Accept, Sec-Fetch-Dest');
   session.responseHeaders.set('X-Api-Exec-Time', apiExecTime.toFixed(3));
-  return new Response(`
+  return new Response(
+    `
     <!DOCTYPE html>
     <html lang="zh-CN">
       <head>
@@ -197,7 +201,10 @@ export const sendHTML = (session: Session, status: number, data: SendHTMLData): 
         <script defer src="/assets/main.js"></script>
         <!-- Execution time: ${apiExecTime.toFixed(3)} ms | Request ID: ${encodeHTML(session.requestId)} -->
       </body>
-    </html>`.replace(/<br \/>[ \t\f\r\n]*(?=<\/)/g, '').replace(/[ \t\f\r\n]+/g, ' ').trim(), { status, headers: session.responseHeaders });
+    </html>`
+      .replace(/<br \/>[ \t\f\r\n]*(?=<\/)/g, '').replace(/[ \t\f\r\n]+/g, ' ').trim(),
+    { status, headers: session.responseHeaders },
+  );
 };
 export const sendJSON = <T> (session: Session, status: number, data: InternalAPIResponse<T>): Response => { // 发送 JSON 数据到客户端
   if (session.timer) {
@@ -209,15 +216,18 @@ export const sendJSON = <T> (session: Session, status: number, data: InternalAPI
   session.responseHeaders.set('Vary', 'Accept, Sec-Fetch-Dest');
   session.responseHeaders.set('X-Api-Exec-Time', apiExecTime.toFixed(3));
   session.responseHeaders.set('X-Api-Status-Code', data.code.toString());
-  return new Response(JSONStringify({
-    ...data,
-    extInfo: {
-      ...data.extInfo,
-      upstreamServerResponseInfo: session.upstreamServerResponseInfo.length ? session.upstreamServerResponseInfo : undefined,
-      apiExecTime: JSON.rawJSON(apiExecTime.toFixed(6)),
-      requestId: session.requestId,
-    },
-  }), { status, headers: session.responseHeaders });
+  return new Response(
+    JSONStringify({
+      ...data,
+      extInfo: {
+        ...data.extInfo,
+        upstreamServerResponseInfo: session.upstreamServerResponseInfo.length ? session.upstreamServerResponseInfo : undefined,
+        apiExecTime: JSON.rawJSON(apiExecTime.toFixed(6)),
+        requestId: session.requestId,
+      },
+    }),
+    { status, headers: session.responseHeaders },
+  );
 };
 export const send = (session: Session, status: number, data: BodyInit): Response => { // 发送其他数据到客户端
   if (session.timer) {
@@ -276,7 +286,6 @@ export const redirect = (session: Session, status: number, redirectUrl: url, noC
       case 302:
         session.responseHeaders.set('Cache-Control', 's-maxage=300, stale-while-revalidate=3300');
         break;
-
       // No default
     }
   }
@@ -489,7 +498,8 @@ export const getVidType = (vid: string | null): { type: -1; vid: undefined } | {
 };
 export const encodeWbi = async (session: Session, query?: ConstructorParameters<typeof URLSearchParams>[0]): Promise<string> => { // 对请求参数进行 Wbi 签名
   const keys = await getWbiKeys(session);
-  const mixinKey = [46, 47, 18, 2, 53, 8, 23, 32, 15, 50, 10, 31, 58, 3, 45, 35, 27, 43, 5, 49, 33, 9, 42, 19, 29, 28, 14, 39, 12, 38, 41, 13, 37, 48, 7, 16, 24, 55, 40, 61, 26, 17, 0, 1, 60, 51, 30, 4, 22, 25, 54, 21, 56, 59, 6, 63, 57, 62, 11, 36, 20, 34, 44, 52].reduce((accumulator, n) => accumulator + (keys.imgKey + keys.subKey)[n], '').slice(0, 32), // 对 imgKey 和 subKey 进行字符顺序打乱编码
+  const mixinKey = [46, 47, 18, 2, 53, 8, 23, 32, 15, 50, 10, 31, 58, 3, 45, 35, 27, 43, 5, 49, 33, 9, 42, 19, 29, 28, 14, 39, 12, 38, 41, 13, 37, 48, 7, 16, 24, 55, 40, 61, 26, 17, 0, 1, 60, 51, 30, 4, 22, 25, 54, 21, 56, 59, 6, 63, 57, 62, 11, 36, 20, 34, 44, 52]
+          .reduce((accumulator, n) => accumulator + (keys.imgKey + keys.subKey)[n], '').slice(0, 32), // 对 imgKey 和 subKey 进行字符顺序打乱编码
         params = new URLSearchParams(query);
   params.append('wts', Math.floor(Date.now() / 1000).toString()); // 添加 wts 字段
   params.sort(); // 按照键名排序参数

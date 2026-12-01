@@ -132,8 +132,8 @@
   }
   &.icon-level-6-plus::after {
     content: '\e049';
-    font-size: 45px;
-    vertical-align: -10.5px;
+    font-size: 48px;
+    vertical-align: -11px;
   }
 }
 img:is(.icon-personal, .icon-business, .icon-big-vip, .icon-small-vip, .icon-face-nft, .icon-profession, .notice-icon) {
