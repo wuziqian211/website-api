@@ -27,7 +27,7 @@ export default {
         ${data.content}
         <form>
           <div><label for="mid">请输入您想要获取信息的用户的 UID（最多 200 个，以逗号分隔）：</label></div>
-          <div><input type="text" name="mid" id="mid" value="${utils.encodeHTML(data.mid ?? '')}" pattern="[,;_|\\/\\\\、，；\\s]*(?:(?!0+(?:[,;_|\\/\\\\、，；\\s]|$))\\d+[,;_|\\/\\\\、，；\\s]*)+" inputmode="numeric" autocomplete="off" spellcheck="false" /> <input type="submit" value="获取" /></div>
+          <div><input type="text" name="mid" id="mid" value="${utils.encodeHTML(data.mid ?? '')}" pattern="[,;_\\|\\/\\\\、，；\\s]*(?:(?!0+(?:[,;_\\|\\/\\\\、，；\\s]|$))\\d+[,;_\\|\\/\\\\、，；\\s]*)+" inputmode="numeric" autocomplete="off" spellcheck="false" /> <input type="submit" value="获取" /></div>
         </form>` })), // 发送 HTML 响应到客户端
             sendJSON = <T> (status: number, data: InternalAPIResponse<T>): void => resolve(utils.sendJSON(session, status, data)), // 发送 JSON 数据到客户端
             send = (status: number, data: BodyInit): void => resolve(utils.send(session, status, data)); // 发送其他数据到客户端
@@ -87,7 +87,7 @@ export default {
                       ${data.tags?.length ? `<span class="description">${data.tags.map(t => `<span class="icon-font icon-tag"></span> ${utils.encodeHTML(t)}`).join(' ')}</span><br />` : ''}
                       ${data.sys_notice && 'content' in data.sys_notice && data.sys_notice.content ? `<${data.sys_notice.url ? `a class="notice${data.sys_notice.notice_type === 2 ? ' tribute' : ''}" target="_blank" rel="noopener external nofollow noreferrer" href="${utils.toHTTPS(data.sys_notice.url)}"` : `span class="notice${data.sys_notice.notice_type === 2 ? ' tribute' : ''}"`}><img class="notice-icon${data.sys_notice.notice_type === 2 ? ' tribute' : ''}" alt="${data.sys_notice.notice_type === 2 ? '🕯️' : '⚠️'}" /> ${utils.encodeHTML(data.sys_notice.content)}</${data.sys_notice.url ? 'a' : 'span'}>` : ''}
                     </div>
-                    <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${mid}"></a>
+                    <a class="link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${mid}"></a>
                   </div>
                   <strong><span class="icon-font icon-dynamic"></span> 用户权限等级：</strong>${ranks.has(data.rank) ? `${ranks.get(data.rank)}（${data.rank}）` : data.rank}<br />
                   <strong><span class="icon-font icon-following"></span> 关注数：</strong>${utils.getNumber(data.following)}<br />
@@ -227,7 +227,7 @@ export default {
                         <strong><span class="icon-font icon-dynamic"></span> 用户权限等级：</strong>${ranks.has(u.rank) ? `${ranks.get(u.rank)}（${u.rank}）` : u.rank}<br />
                         <span class="description">${utils.markText(u.sign)}</span>
                       </div>
-                      <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${u.mid}"></a>
+                      <a class="link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${u.mid}"></a>
                     </div>`;
                 }).join('')}
               </div>`;

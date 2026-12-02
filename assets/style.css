@@ -221,6 +221,10 @@ body {
         transform-origin: initial;
       }
     }
+    div.grid > div.grid-item {
+      border-radius: 20px;
+      padding: 20px;
+    }
   }
 }
 header {
@@ -228,7 +232,7 @@ header {
   box-shadow: 0 0 5px #777;
   position: sticky;
   top: 0;
-  z-index: 25;
+  z-index: 30;
   div.header {
     align-items: center;
     display: flex;
@@ -286,18 +290,14 @@ div.grid {
     gap: 5px;
     padding: 0;
   }
-  div.grid-item {
+  > div.grid-item {
     background: var(--background-color-three-quarters-transparent);
     border-radius: 10px;
     box-shadow: 10px 10px 5px #0007;
     overflow: hidden;
     padding: 10px;
     position: relative;
-    body.new-style & {
-      border-radius: 20px;
-      padding: 20px;
-    }
-    & > p.grid-title {
+    > p.grid-title {
       color: var(--highlight-color);
       font-size: 20px;
       font-weight: bold;
@@ -324,24 +324,20 @@ div.main-info {
       inset: 0;
       mask: linear-gradient(90deg, transparent calc(100% - 150px), #0009);
       position: absolute;
-      z-index: 5;
-    }
-    & > * {
-      z-index: 10;
     }
   }
-  & > div.left {
+  > div.left {
     margin-right: 5px;
     overflow-wrap: break-word;
   }
-  & > div.image-wrap {
+  > div.image-wrap {
     margin-right: 5px;
   }
-  & > div.detail {
+  > div.detail {
     flex: 1;
   }
 }
-div:is(.grid-item, .main-info) {
+div.grid > div.grid-item, div.main-info {
   &:hover {
     background: var(--background-color-translucent);
   }
@@ -352,14 +348,11 @@ div:is(.grid-item, .main-info) {
     position: relative;
     z-index: 20;
   }
-}
-div.image-wrap {
-  position: relative;
-}
-div.main-info > a.main-info-link, div.grid-item > a.grid-link {
-  inset: 0;
-  position: absolute;
-  z-index: 15;
+  > a.link {
+    inset: 0;
+    position: absolute;
+    z-index: 10;
+  }
 }
 a {
   color: var(--highlight-color);
@@ -394,6 +387,7 @@ img.face {
   height: 60px;
 }
 div.image-wrap {
+  position: relative;
   img.face-icon {
     border-radius: 50%;
     height: 18px;
@@ -474,13 +468,11 @@ div.fans-medal {
     color: var(--notice-tribute-text-color);
   }
 }
-details, table {
+details {
   border-radius: 10px;
   margin: 10px 0;
-}
-details {
   overflow: hidden;
-  & > summary {
+  > summary {
     background: var(--background-color-translucent);
     color: var(--highlight-color);
     cursor: pointer;
@@ -493,14 +485,16 @@ details {
       background: var(--background-active-color-translucent);
     }
   }
-  & > div.details {
+  > div.details {
     background: var(--background-color-three-quarters-transparent);
     padding: 10px;
   }
 }
 table {
   border-collapse: collapse;
+  border-radius: 10px;
   display: block;
+  margin: 10px 0;
   max-width: max-content;
   overflow: auto;
   * {
@@ -670,7 +664,7 @@ footer {
   main {
     margin: 0;
   }
-  div.grid-item.main-info {
+  div.grid > div.grid-item.main-info {
     border: 2px solid #000;
   }
   table {

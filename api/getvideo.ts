@@ -112,7 +112,7 @@ export default {
                 case 0: {
                   const data = json.data!;
 
-                  let zone = data.tname ? utils.encodeHTML(data.tname) : '未知';
+                  let zone = data.tname ? utils.encodeHTML(data.tname) : `未知（${data.tid}）`;
                   const mainZone = zones.find(m => m.tid === data.tid);
                   if (mainZone) {
                     zone = `<a ${mainZone.expired ? 'class="broken" ' : ''}target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/${mainZone.url}">${mainZone.icon ? `<img class="zone" alt title="${mainZone.name}" src="/assets/icons/zone-icons/${mainZone.icon}.svg" /> ` : ''}${mainZone.name}</a>${mainZone.expired ? '<span class="description">（已下线）</span>' : ''}`;
@@ -128,7 +128,7 @@ export default {
                     }
                   }
 
-                  let zoneV2 = data.tname_v2 ? utils.encodeHTML(data.tname_v2) : '未知';
+                  let zoneV2 = data.tname_v2 ? utils.encodeHTML(data.tname_v2) : `未知（${data.tid_v2}）`;
                   const parentZone = zonesV2.find(p => p.tid === data.tid_v2);
                   if (parentZone) {
                     zoneV2 = `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/c/${parentZone.route}/">${parentZone.icon ? `<img class="zone" alt title="${parentZone.name}" src="/assets/icons/zone-v2-icons/${parentZone.icon}.svg" /> ` : ''}${parentZone.name}</a>`;
@@ -152,12 +152,12 @@ export default {
                       <div class="detail">
                         <strong>${utils.encodeHTML(data.title)}</strong><br />
                         <span class="description">av${data.aid}，${utils.encodeHTML(data.bvid)}</span><br />
-                        ${data.state !== 0 ? `<span class="notice"><img class="notice-icon" alt="⚠️" /> ${data.state && states.has(data.state) ? states.get(data.state) : '该视频存在未知问题'}</span><br />` : ''}
+                        ${data.state !== 0 ? `<span class="notice"><img class="notice-icon" alt="⚠️" /> ${data.state && states.has(data.state) ? states.get(data.state) : `该视频存在未知问题（${data.state}）`}</span><br />` : ''}
                         ${data.forward ? `<span class="notice"><img class="notice-icon" alt="⚠️" /> 本视频已与 <a href="?vid=${utils.toBV(data.forward)}">${utils.toBV(data.forward)}</a> 撞车</span><br />` : ''}
                         ${data.argue_info.argue_msg ? `<span class="notice"><img class="notice-icon" alt="⚠️" /> ${utils.encodeHTML(data.argue_info.argue_msg)}</span><br />` : ''}
                         <span class="description"><span class="icon-font icon-parts"></span> ${data.videos}P <span class="icon-font icon-duration"></span> ${utils.getTime(data.duration)} <span class="icon-font icon-copy"></span> ${data.copyright === 1 ? '自制' : data.copyright === 2 ? '转载' : '未知'}${data.rights?.no_reprint ? '（未经作者授权，禁止转载）' : ''}${data.stat.now_rank ? ` <span class="icon-font icon-hot"></span> 当前第 ${data.stat.now_rank} 名` : ''}${data.stat.his_rank ? ` <span class="icon-font icon-hot"></span> 历史最高第 ${data.stat.his_rank} 名` : ''}${data.rights?.is_cooperation ? ' 合作' : ''}${data.rights && 'is_stein_gate' in data.rights && data.rights.is_stein_gate ? ' 互动' : ''}${data.rights && 'is_360' in data.rights && data.rights.is_360 ? ' 全景' : ''}${'honor' in data.honor_reply && data.honor_reply.honor?.some(h => h.type !== 3) ? ` ${data.honor_reply.honor.filter(h => h.type !== 3).map(h => utils.encodeHTML(h.desc)).join(' ')}` : ''}${data.stat.evaluation ? ` ${utils.encodeHTML(data.stat.evaluation)}` : ''}</span>
                       </div>
-                      <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/video/${vid}/"></a>
+                      <a class="link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/video/${vid}/"></a>
                     </div>
                     <strong><span class="icon-font icon-list"></span> 分区（旧）：</strong>${zone}<br />
                     <strong><span class="icon-font icon-grid"></span> 分区（新）：</strong>${zoneV2}<br />
@@ -185,7 +185,7 @@ export default {
                           ${[0, 1].includes(u.official.type) ? `<img class="official-icon icon-${u.official.type === 0 ? 'personal" alt="⚡" title="UP 主认证" /> <strong class="text-personal">bilibili UP 主' : 'business" alt="⚡" title="机构认证" /> <strong class="text-business">bilibili 机构'}认证${u.official.title ? '：' : ''}</strong>${utils.encodeHTML(u.official.title)}${u.official.desc ? `<span class="description">（${utils.encodeHTML(u.official.desc)}）</span>` : ''}<br />` : ''}
                           <strong><span class="icon-font icon-fans"></span> 粉丝数：</strong>${utils.getNumber(u.follower)}
                         </div>
-                        <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${u.mid}"></a>
+                        <a class="link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${u.mid}"></a>
                       </div>`).join('')}
                     </div>` : data.owner.mid ? `
                     <div class="main-info image-background" id="user-${data.owner.mid}" style="--background-image: url(${utils.toHTTPS(data.owner.face)});">
@@ -194,7 +194,7 @@ export default {
                         <img class="face" title="${utils.encodeHTML(data.owner.name)}" src="${utils.toHTTPS(data.owner.face)}" />
                       </div>
                       <div class="detail"><strong>${utils.encodeHTML(data.owner.name)}</strong></div>
-                      <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${data.owner.mid}"></a>
+                      <a class="link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${data.owner.mid}"></a>
                     </div>` : ''}
                     ${data.pages ? `
                     <div class="grid part-list">
@@ -210,7 +210,7 @@ export default {
                           ${p.ctime ? `<strong><span class="icon-font icon-upload"></span> 投稿/审核通过时间：</strong>${utils.getDateHTML(p.ctime * 1000)}<br />` : ''}
                           <strong><span class="icon-font icon-series"></span> cid：</strong>${p.cid || '未知'}
                         </div>
-                        <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/video/${vid}/?p=${p.page}"></a>
+                        <a class="link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/video/${vid}/?p=${p.page}"></a>
                       </div>`).join('')}
                     </div>` : ''}
                     ${data.dynamic ? `<strong><span class="icon-font icon-topic"></span> 对应动态的文字内容：</strong>${utils.markText(data.dynamic)}<br />` : ''}
@@ -437,7 +437,7 @@ export default {
                         <span class="description">${result.media.season_id ? `<a href="?vid=ss${result.media.season_id}">ss${result.media.season_id}</a>，` : ''}md${result.media.media_id}</span><br />
                         ${utils.encodeHTML(result.media.type_name)}${result.media.new_ep?.index_show ? ` ${utils.encodeHTML(result.media.new_ep?.index_show)}` : ''} ${result.media.areas.map(a => utils.encodeHTML(a.name)).join('、')} ${result.media.rating ? `${result.media.rating.score ? `${result.media.rating.score.toFixed(1)} 分` : ''}（共 ${result.media.rating.count} 人评分）` : '暂无评分'}
                       </div>
-                      <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/media/md${vid}"></a>
+                      <a class="link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/media/md${vid}"></a>
                     </div>
                     ${result.media.new_ep?.id ? `<strong>最新一话：</strong><a href="?vid=ep${result.media.new_ep.id}">${utils.encodeHTML(result.media.new_ep.index)}</a><br />` : ''}`;
                   sendHTML(200, { title: `${result.media.title} 的信息`, imageBackground: result.media.horizontal_picture || result.media.cover, content, vid: requestVid });
@@ -556,7 +556,7 @@ export default {
                         ${result.styles?.length ? `<span class="description">${result.styles.map(s => `<span class="icon-font icon-tag"></span> ${utils.encodeHTML(s)}`).join(' ')}</span><br />` : ''}
                         ${mediaTypes.get(result.type) ?? ''}${result.rights.copyright === 'bilibili' ? ' 授权' : result.rights.copyright === 'dujia' ? ' 独家' : ''}${result.total === -1 ? '' : ` 已完结，共 ${result.total} 集`} ${result.areas.map(a => utils.encodeHTML(a.name)).join('、')} ${result.rating?.score ? `${result.rating.score.toFixed(1)} 分（共 ${result.rating.count} 人评分）` : '暂无评分'}
                       </div>
-                      <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ss${result.season_id}"></a>
+                      <a class="link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ss${result.season_id}"></a>
                     </div>
                     <strong><span class="icon-font icon-time"></span> 发布时间：</strong>${utils.encodeHTML(result.publish.pub_time)}<br />
                     ${result.record ? `<strong><span class="icon-font icon-dynamic"></span> 备案号：</strong>${utils.encodeHTML(result.record)}<br />` : ''}
@@ -587,7 +587,7 @@ export default {
                         <strong>${utils.encodeHTML(result.up_info.uname)}</strong><br />
                         <strong><span class="icon-font icon-fans"></span> 粉丝数：</strong>${utils.getNumber(result.up_info.follower)}
                       </div>
-                      <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${result.up_info.mid}"></a>
+                      <a class="link" target="_blank" rel="noopener external nofollow noreferrer" href="https://space.bilibili.com/${result.up_info.mid}"></a>
                     </div>` : ''}
                     <strong><span class="icon-font icon-parts"></span> 正片：</strong>
                     <div class="grid part-list">
@@ -603,7 +603,7 @@ export default {
                           <strong><span class="icon-font icon-time"></span> 发布时间：</strong>${utils.getDateHTML(p.pub_time * 1000)}<br />
                           <strong><span class="icon-font icon-series"></span> cid：</strong>${p.cid} <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}">ep${p.id}</a> <a href="?vid=${utils.encodeHTML(p.bvid)}">${utils.encodeHTML(p.bvid)}</a>
                         </div>
-                        <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}"></a>
+                        <a class="link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}"></a>
                       </div>`).join('')}
                     </div>
                     ${result.section ? result.section.map(s => `
@@ -620,7 +620,7 @@ export default {
                           ${p.pub_time ? `<strong><span class="icon-font icon-time"></span> 发布时间：</strong>${utils.getDateHTML(p.pub_time * 1000)}<br />` : ''}
                           ${p.cid ? `<strong><span class="icon-font icon-series"></span> cid：</strong>${p.cid} ` : ''}${p.id ? `<a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}">ep${p.id}</a> ` : ''}<a href="?vid=${utils.toBV(p.aid)}">${utils.toBV(p.aid)}</a>
                         </div>
-                        <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/video/${utils.toBV(p.aid)}/"></a>
+                        <a class="link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/video/${utils.toBV(p.aid)}/"></a>
                       </div>` : `
                       <div class="grid-item main-info">
                         <div class="left"><strong>${utils.encodeHTML(p.title)}</strong></div>
@@ -633,7 +633,7 @@ export default {
                           ${p.pub_time ? `<strong><span class="icon-font icon-time"></span> 发布时间：</strong>${utils.getDateHTML(p.pub_time * 1000)}<br />` : ''}
                           ${p.cid ? `<strong><span class="icon-font icon-series"></span> cid：</strong>${p.cid} ` : ''}<a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}">ep${p.id}</a> <a href="?vid=${utils.toBV(p.aid)}">${utils.toBV(p.aid)}</a>
                         </div>
-                        <a class="main-info-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}"></a>
+                        <a class="link" target="_blank" rel="noopener external nofollow noreferrer" href="https://www.bilibili.com/bangumi/play/ep${p.id}"></a>
                       </div>`).join('')}
                     </div>`).join('') : ''}
                     <strong><span class="icon-font icon-docs"></span> 简介：</strong><br />
