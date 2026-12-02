@@ -325,6 +325,10 @@ div.main-info {
       mask: linear-gradient(90deg, transparent calc(100% - 150px), #0009);
       position: absolute;
     }
+    > * {
+      pointer-events: none;
+      z-index: 20;
+    }
   }
   > div.left {
     margin-right: 5px;
@@ -345,13 +349,14 @@ div.grid > div.grid-item, div.main-info {
     background: var(--background-active-color-three-quarters-transparent);
   }
   a {
+    pointer-events: auto;
     position: relative;
-    z-index: 20;
+    z-index: 25;
   }
   > a.link {
     inset: 0;
     position: absolute;
-    z-index: 10;
+    z-index: 15;
   }
 }
 a {
